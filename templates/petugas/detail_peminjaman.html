@@ -1,0 +1,191 @@
+{% extends 'petugas/base_petugas.html' %}
+
+{% block title %}Detail Peminjaman | SIMPEL{% endblock %}
+
+{% block petugas_content %}
+<div class="mb-4">
+    <a
+        href="{% url 'petugas:daftar_peminjaman' %}"
+        class="text-decoration-none"
+    >
+        ← Kembali ke daftar peminjaman
+    </a>
+
+    <h2 class="fw-bold mt-2 mb-1">
+        Detail Peminjaman
+    </h2>
+
+    <p class="text-muted mb-0">
+        {{ peminjaman.kode_peminjaman }}
+    </p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Informasi Peminjaman</h5>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <small class="text-muted">Anggota</small>
+                        <div class="fw-semibold">
+                            {{ peminjaman.anggota.nama_lengkap }}
+                        </div>
+                        <small class="text-muted">
+                            {{ peminjaman.anggota.nim }}
+                        </small>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <small class="text-muted">Petugas</small>
+                        <div class="fw-semibold">
+                            {{ peminjaman.petugas.nama_lengkap }}
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <small class="text-muted">Tanggal Pinjam</small>
+                        <div class="fw-semibold">
+                            {{ peminjaman.tanggal_pinjam|date:"d M Y H:i" }}
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <small class="text-muted">Jatuh Tempo</small>
+                        <div class="fw-semibold">
+                            {{ peminjaman.tanggal_jatuh_tempo|date:"d M Y" }}
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <small class="text-muted">Status</small>
+                        <div>
+                            {% if peminjaman.status == 'aktif' %}
+                                <span class="badge text-bg-primary">Aktif</span>
+                            {% elif peminjaman.status == 'terlambat' %}
+                                <span class="badge text-bg-danger">Terlambat</span>
+                            {% else %}
+                                <span class="badge text-bg-success">Selesai</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if peminjaman.catatan %}
+                        <div class="col-12">
+                            <small class="text-muted">Catatan</small>
+                            <div>{{ peminjaman.catatan }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Ringkasan</h5>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Jumlah Buku</span>
+                    <strong>{{ peminjaman.detail.count }}</strong>
+                </div>
+
+                {% if peminjaman.status != 'selesai' and hari_ini > peminjaman.tanggal_jatuh_tempo %}
+                    <div class="alert alert-danger mb-0">
+                        Peminjaman melewati jatuh tempo.
+                        Status otomatis diubah menjadi terlambat.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white p-3">
+        <h5 class="fw-bold mb-0">Buku yang Dipinjam</h5>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">Kode Buku</th>
+                        <th>Judul</th>
+                        <th>Status</th>
+                        <th>Pengembalian</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for d in peminjaman.detail.all %}
+                        <tr>
+                            <td class="p-3 fw-semibold">
+                                {{ d.eksemplar.kode_buku }}
+                            </td>
+
+                            <td>
+                                {{ d.eksemplar.buku.judul }}
+                            </td>
+
+                            <td>
+                                {% if d.status == 'dipinjam' %}
+                                    <span class="badge text-bg-warning">
+                                        Dipinjam
+                                    </span>
+                                {% elif d.status == 'dikembalikan' %}
+                                    <span class="badge text-bg-success">
+                                        Dikembalikan
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-bg-secondary">
+                                        Hilang
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if d.pengembalian %}
+                                    {{ d.pengembalian.tanggal_kembali|date:"d M Y H:i" }}
+
+                                    {% if d.pengembalian.hari_terlambat > 0 %}
+                                        <br>
+                                        <small class="text-danger">
+                                            Terlambat {{ d.pengembalian.hari_terlambat }} hari
+                                        </small>
+                                    {% endif %}
+
+                                    {% if d.pengembalian.denda.all %}
+                                        <br>
+                                        {% for denda in d.pengembalian.denda.all %}
+                                            <small class="text-danger">
+                                                Denda: Rp{{ denda.nominal|floatformat:0 }}
+                                                ({{ denda.get_status_display }})
+                                            </small>
+                                            <br>
+                                        {% endfor %}
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td
+                                colspan="4"
+                                class="text-center text-muted py-4"
+                            >
+                                Tidak ada data detail.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

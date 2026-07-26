@@ -1,0 +1,81 @@
+{% extends 'petugas/base_petugas.html' %}
+
+{% block title %}Form Pengembalian | SIMPEL{% endblock %}
+
+{% block petugas_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-4">
+            <a
+                href="{% url 'petugas:daftar_pengembalian' %}"
+                class="text-decoration-none"
+            >
+                ← Kembali
+            </a>
+
+            <h2 class="fw-bold mt-2 mb-1">
+                Pengembalian Buku
+            </h2>
+
+            <p class="text-muted">
+                Masukkan kode buku yang dikembalikan dan kondisi buku.
+            </p>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% for error in form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                    {% for field in form %}
+                        <div class="mb-4">
+                            <label
+                                for="{{ field.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="text-muted d-block mt-1">
+                                    {{ field.help_text }}
+                                </small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-flex gap-2">
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Simpan Pengembalian
+                        </button>
+
+                        <a
+                            href="{% url 'petugas:daftar_pengembalian' %}"
+                            class="btn btn-outline-secondary"
+                        >
+                            Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

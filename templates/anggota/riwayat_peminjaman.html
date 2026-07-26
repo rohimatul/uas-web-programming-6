@@ -1,0 +1,199 @@
+{% extends 'anggota/base_anggota.html' %}
+
+{% block title %}Riwayat Peminjaman | SIMPEL{% endblock %}
+
+{% block anggota_content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">Riwayat Peminjaman</h2>
+    <p class="text-muted mb-0">
+        Lihat buku yang sedang atau pernah kamu pinjam.
+    </p>
+</div>
+
+<div class="row g-4">
+    {% for peminjaman in page_obj %}
+        <div class="col-12">
+            <div class="card page-card">
+                <div class="card-header bg-white p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <small class="text-muted">Kode Peminjaman</small>
+                            <div class="fw-semibold">
+                                {{ peminjaman.kode_peminjaman }}
+                            </div>
+                        </div>
+
+                        <div>
+                            {% if peminjaman.status == 'aktif' %}
+                                <span class="badge text-bg-primary fs-6">
+                                    Aktif
+                                </span>
+                            {% elif peminjaman.status == 'terlambat' %}
+                                <span class="badge text-bg-danger fs-6">
+                                    Terlambat
+                                </span>
+                            {% else %}
+                                <span class="badge text-bg-success fs-6">
+                                    Selesai
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <small class="text-muted">
+                                Tanggal Pinjam
+                            </small>
+                            <div class="fw-semibold">
+                                {{ peminjaman.tanggal_pinjam|date:"d M Y" }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <small class="text-muted">
+                                Tanggal Jatuh Tempo
+                            </small>
+                            <div class="fw-semibold">
+                                {{ peminjaman.tanggal_jatuh_tempo|date:"d M Y" }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <small class="text-muted">
+                                Diproses Oleh
+                            </small>
+                            <div class="fw-semibold">
+                                {{ peminjaman.petugas.nama_lengkap }}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if peminjaman.status == 'terlambat' %}
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-1"></i>
+                            Peminjaman melewati tanggal jatuh tempo.
+                            Segera kembalikan buku ke perpustakaan.
+                        </div>
+                    {% endif %}
+
+                    <h6 class="fw-bold mb-3">
+                        Daftar Buku
+                    </h6>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Kode Buku</th>
+                                    <th>Judul Buku</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for detail in peminjaman.detail.all %}
+                                    <tr>
+                                        <td class="fw-semibold">
+                                            {{ detail.eksemplar.kode_buku }}
+                                        </td>
+
+                                        <td>
+                                            {{ detail.eksemplar.buku.judul }}
+                                        </td>
+
+                                        <td>
+                                            {% if detail.status == 'dipinjam' %}
+                                                <span class="badge text-bg-warning">
+                                                    Dipinjam
+                                                </span>
+                                            {% elif detail.status == 'dikembalikan' %}
+                                                <span class="badge text-bg-success">
+                                                    Dikembalikan
+                                                </span>
+                                            {% else %}
+                                                <span class="badge text-bg-danger">
+                                                    Hilang
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td
+                                            colspan="3"
+                                            class="text-center text-muted py-4"
+                                        >
+                                            Tidak ada detail buku.
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="card page-card">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-journal-x fs-1 text-muted"></i>
+
+                    <h5 class="fw-bold mt-3">
+                        Belum Ada Peminjaman
+                    </h5>
+
+                    <p class="text-muted">
+                        Kamu belum mempunyai riwayat peminjaman.
+                    </p>
+
+                    <a
+                        href="{% url 'anggota:katalog' %}"
+                        class="btn btn-primary"
+                    >
+                        Lihat Katalog Buku
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?page={{ page_obj.previous_page_number }}"
+                    >
+                        Sebelumnya
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    {{ page_obj.number }} dari
+                    {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?page={{ page_obj.next_page_number }}"
+                    >
+                        Berikutnya
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}

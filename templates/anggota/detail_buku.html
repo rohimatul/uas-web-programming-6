@@ -1,0 +1,120 @@
+{% extends 'anggota/base_anggota.html' %}
+
+{% block title %}{{ buku.judul }} | SIMPEL{% endblock %}
+
+{% block anggota_content %}
+<a
+    href="{% url 'anggota:katalog' %}"
+    class="text-decoration-none"
+>
+    ← Kembali ke katalog
+</a>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-4">
+        <div class="book-cover" style="height: 320px;">
+            {{ buku.judul|first|upper }}
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <span class="badge text-bg-primary mb-3">
+                    {{ buku.kategori.nama }}
+                </span>
+
+                <h2 class="fw-bold">{{ buku.judul }}</h2>
+
+                <p class="text-muted">
+                    {% for penulis in buku.penulis.all %}
+                        {{ penulis.nama }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        Penulis belum tersedia
+                    {% endfor %}
+                </p>
+
+                <hr>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <small class="text-muted">ISBN</small>
+                        <div class="fw-semibold">
+                            {{ buku.isbn|default:"-" }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Penerbit</small>
+                        <div class="fw-semibold">
+                            {{ buku.penerbit|default:"-" }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Tahun terbit</small>
+                        <div class="fw-semibold">
+                            {{ buku.tahun_terbit|default:"-" }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Stok tersedia</small>
+                        <div class="fw-semibold">
+                            {{ buku.stok_tersedia }} buku
+                        </div>
+                    </div>
+                </div>
+
+                <p>
+                    {{ buku.deskripsi|default:"Belum ada deskripsi buku." }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-body p-4">
+        <h5 class="fw-bold">Lokasi Buku Tersedia</h5>
+
+        {% if eksemplar_tersedia %}
+            <div class="table-responsive mt-3">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Kode Buku</th>
+                            <th>Rak</th>
+                            <th>Lokasi</th>
+                            <th>Kondisi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for eksemplar in eksemplar_tersedia %}
+                            <tr>
+                                <td>{{ eksemplar.kode_buku }}</td>
+                                <td>{{ eksemplar.rak.kode_rak }}</td>
+                                <td>{{ eksemplar.rak.lokasi }}</td>
+                                <td>
+                                    {{ eksemplar.get_kondisi_display }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-info mb-0">
+                Datang ke perpustakaan, ambil buku pada rak
+                tersebut, kemudian bawa ke meja Petugas.
+            </div>
+        {% else %}
+            <div class="alert alert-warning mt-3 mb-0">
+                Semua eksemplar buku sedang dipinjam atau
+                tidak tersedia.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

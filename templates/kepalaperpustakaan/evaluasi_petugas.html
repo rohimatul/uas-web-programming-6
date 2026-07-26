@@ -1,0 +1,131 @@
+{% extends 'kepalaperpustakaan/base_kepala.html' %}
+
+{% block title %}Evaluasi Petugas | SIMPEL{% endblock %}
+
+{% block kepala_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Evaluasi Petugas</h2>
+        <p class="text-muted mb-0">
+            Catat hasil evaluasi kinerja setiap Petugas.
+        </p>
+    </div>
+
+    <a
+        href="{% url 'kepalaperpustakaan:tambah_evaluasi' %}"
+        class="btn btn-success"
+    >
+        <i class="bi bi-plus-lg me-1"></i>
+        Tambah Evaluasi
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for evaluasi in daftar_evaluasi %}
+        <div class="col-lg-6">
+            <div class="card page-card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                        <div>
+                            <h5 class="fw-bold mb-1">
+                                {{ evaluasi.petugas.nama_lengkap }}
+                            </h5>
+
+                            <small class="text-muted">
+                                {{ evaluasi.petugas.nip }}
+                            </small>
+                        </div>
+
+                        {% if evaluasi.nilai >= 80 %}
+                            <span class="badge text-bg-success fs-6">
+                                {{ evaluasi.nilai }}
+                            </span>
+                        {% elif evaluasi.nilai >= 60 %}
+                            <span class="badge text-bg-warning fs-6">
+                                {{ evaluasi.nilai }}
+                            </span>
+                        {% else %}
+                            <span class="badge text-bg-danger fs-6">
+                                {{ evaluasi.nilai }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <small class="text-muted">
+                                Periode Mulai
+                            </small>
+                            <div class="fw-semibold">
+                                {{ evaluasi.periode_mulai|date:"d M Y" }}
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-muted">
+                                Periode Selesai
+                            </small>
+                            <div class="fw-semibold">
+                                {{ evaluasi.periode_selesai|date:"d M Y" }}
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted">
+                                Dinilai Oleh
+                            </small>
+                            <div class="fw-semibold">
+                                {{ evaluasi.dinilai_oleh.nama_lengkap }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-light rounded p-3 mb-4">
+                        {{ evaluasi.catatan|default:"Tidak ada catatan." }}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a
+                            href="{% url 'kepalaperpustakaan:ubah_evaluasi' evaluasi.pk %}"
+                            class="btn btn-warning btn-sm"
+                        >
+                            Ubah
+                        </a>
+
+                        <form
+                            method="post"
+                            action="{% url 'kepalaperpustakaan:hapus_evaluasi' evaluasi.pk %}"
+                            onsubmit="return confirm('Hapus evaluasi ini?')"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger btn-sm"
+                            >
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="card page-card">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-clipboard-check fs-1 text-muted"></i>
+
+                    <h5 class="fw-bold mt-3">
+                        Belum Ada Evaluasi
+                    </h5>
+
+                    <p class="text-muted">
+                        Tambahkan evaluasi kinerja Petugas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

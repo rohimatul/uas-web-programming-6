@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}Kepala Perpustakaan | SIMPEL{% endblock %}
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --sidebar-width: 275px;
+            --sidebar-bg: #064e3b;
+            --sidebar-hover: #065f46;
+            --primary: #059669;
+            --primary-dark: #047857;
+            --body-bg: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--body-bg);
+            color: var(--text-main);
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            flex-shrink: 0;
+            overflow-y: auto;
+            background: var(--sidebar-bg);
+            color: white;
+            transition: transform 0.3s ease;
+            z-index: 1050;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            min-height: 82px;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .brand-icon {
+            display: flex;
+            width: 45px;
+            height: 45px;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: var(--primary);
+            font-size: 22px;
+        }
+
+        .brand-name {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-description {
+            margin: 2px 0 0;
+            color: #a7f3d0;
+            font-size: 11px;
+        }
+
+        .sidebar-menu {
+            padding: 18px 14px;
+        }
+
+        .menu-label {
+            margin: 20px 12px 8px;
+            color: #6ee7b7;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .menu-label:first-child {
+            margin-top: 0;
+        }
+
+        .menu-link,
+        .menu-disabled {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+            padding: 11px 13px;
+            border: 0;
+            border-radius: 9px;
+            color: #d1fae5;
+            font-size: 14px;
+            text-align: left;
+            text-decoration: none;
+        }
+
+        .menu-link i,
+        .menu-disabled i {
+            width: 20px;
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .menu-link:hover {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .menu-link.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+        }
+
+        .menu-disabled {
+            color: #6b9b8c;
+            cursor: not-allowed;
+        }
+
+        .soon-label {
+            margin-left: auto;
+            padding: 3px 7px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 9px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-footer {
+            padding: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .logout-button {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 13px;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: #fecaca;
+            text-align: left;
+        }
+
+        .logout-button:hover {
+            background: rgba(220, 38, 38, 0.25);
+            color: white;
+        }
+
+        /* Main */
+
+        .main-wrapper {
+            min-width: 0;
+            flex-grow: 1;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            display: flex;
+            min-height: 72px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 28px;
+            border-bottom: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .topbar-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .topbar-subtitle {
+            margin: 2px 0 0;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .user-avatar {
+            display: flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #d1fae5;
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .user-name {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .user-role {
+            margin: 1px 0 0;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .main-content {
+            min-height: calc(100vh - 72px);
+            padding: 30px;
+        }
+
+        .page-card {
+            border: 0;
+            border-radius: 14px;
+            box-shadow: 0 6px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 1040;
+                display: none;
+                background: rgba(15, 23, 42, 0.55);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-content {
+                padding: 22px 16px;
+            }
+
+            .topbar {
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .user-text {
+                display: none;
+            }
+
+            .main-content {
+                padding: 18px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="kepalaSidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="bi bi-bar-chart-fill"></i>
+                </div>
+
+                <div>
+                    <h1 class="brand-name">SIMPEL</h1>
+                    <p class="brand-description">
+                        Panel Kepala Perpustakaan
+                    </p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-label">Utama</div>
+
+                <a
+                    href="{% url 'kepalaperpustakaan:dashboard' %}"
+                    class="menu-link {% if request.path == '/kepalaperpustakaan/' %}active{% endif %}"
+                >
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="menu-label">Monitoring</div>
+
+                <a
+                    href="{% url 'kepalaperpustakaan:laporan_buku' %}"
+                    class="menu-link {% if '/kepalaperpustakaan/laporan/buku/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-book-fill"></i>
+                    <span>Laporan Buku</span>
+                </a>
+
+                <a
+                    href="{% url 'kepalaperpustakaan:laporan_transaksi' %}"
+                    class="menu-link {% if '/kepalaperpustakaan/laporan/transaksi/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-arrow-left-right"></i>
+                    <span>Laporan Transaksi</span>
+                </a>
+
+                <a
+                    href="{% url 'kepalaperpustakaan:laporan_kinerja' %}"
+                    class="menu-link {% if '/kepalaperpustakaan/laporan/kinerja-petugas/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-people-fill"></i>
+                    <span>Kinerja Petugas</span>
+                </a>
+                <a
+                    href="{% url 'kepalaperpustakaan:daftar_evaluasi' %}"
+                    class="menu-link {% if '/kepalaperpustakaan/evaluasi-petugas/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-clipboard-check-fill"></i>
+                    <span>Evaluasi Petugas</span>
+                </a>
+
+                <div class="menu-label">Kebijakan</div>
+
+                <a
+                    href="{% url 'kepalaperpustakaan:daftar_kebijakan' %}"
+                    class="menu-link {% if '/kepalaperpustakaan/kebijakan/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-sliders"></i>
+                    <span>Kebijakan Perpustakaan</span>
+                </a>
+
+                <a
+                    href="{% url 'kepalaperpustakaan:riwayat_jabatan' %}"
+                    class="menu-link {% if '/kepalaperpustakaan/riwayat-jabatan/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-person-badge-fill"></i>
+                    <span>Riwayat Jabatan</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="logout-button">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button
+                        type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                    >
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
+
+                    <div>
+                        <p class="topbar-title">
+                            Kepala Perpustakaan
+                        </p>
+                        <p class="topbar-subtitle">
+                            Monitoring dan evaluasi perpustakaan
+                        </p>
+                    </div>
+                </div>
+
+                <div class="user-box">
+                    <div class="user-text text-end">
+                        <p class="user-name">
+                            {{ request.user.username }}
+                        </p>
+                        <p class="user-role">
+                            Kepala Perpustakaan
+                        </p>
+                    </div>
+
+                    <div class="user-avatar">
+                        {{ request.user.username|first|upper }}
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div
+                            class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                        >
+                            {{ message }}
+
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                            ></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block kepala_content %}
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+        const sidebar = document.getElementById("kepalaSidebar");
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+        function closeSidebar() {
+            sidebar.classList.remove("show");
+            sidebarOverlay.classList.remove("show");
+        }
+
+        sidebarToggle.addEventListener("click", function () {
+            sidebar.classList.toggle("show");
+            sidebarOverlay.classList.toggle("show");
+        });
+
+        sidebarOverlay.addEventListener("click", closeSidebar);
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth >= 992) {
+                closeSidebar();
+            }
+        });
+    </script>
+
+    {% block extra_js %}
+    {% endblock %}
+</body>
+</html>

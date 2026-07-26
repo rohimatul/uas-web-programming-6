@@ -1,0 +1,216 @@
+{% extends 'petugas/base_petugas.html' %}
+
+{% block title %}Detail Buku | SIMPEL{% endblock %}
+
+{% block petugas_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <a
+            href="{% url 'petugas:daftar_buku' %}"
+            class="text-decoration-none"
+        >
+            ← Kembali ke daftar buku
+        </a>
+
+        <h2 class="fw-bold mt-2 mb-1">
+            {{ buku.judul }}
+        </h2>
+
+        <p class="text-muted mb-0">
+            {{ buku.isbn|default:"ISBN belum tersedia" }}
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a
+            href="{% url 'petugas:ubah_buku' buku.pk %}"
+            class="btn btn-warning"
+        >
+            Ubah Buku
+        </a>
+
+        <form
+            method="post"
+            action="{% url 'petugas:hapus_buku' buku.pk %}"
+            onsubmit="return confirm('Hapus buku dan seluruh eksemplarnya?')"
+        >
+            {% csrf_token %}
+            <button class="btn btn-danger">
+                Hapus
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Informasi Buku</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <small class="text-muted">Penulis</small>
+                        <div class="fw-semibold">
+                            {% for penulis in buku.penulis.all %}
+                                {{ penulis.nama }}{% if not forloop.last %}, {% endif %}
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Kategori</small>
+                        <div class="fw-semibold">
+                            {{ buku.kategori.nama }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Penerbit</small>
+                        <div class="fw-semibold">
+                            {{ buku.penerbit|default:"-" }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Tahun Terbit</small>
+                        <div class="fw-semibold">
+                            {{ buku.tahun_terbit|default:"-" }}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <small class="text-muted">Deskripsi</small>
+                        <div>
+                            {{ buku.deskripsi|default:"Belum ada deskripsi." }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">Ringkasan Stok</h5>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Total eksemplar</span>
+                    <strong>{{ buku.jumlah_buku }}</strong>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <span>Tersedia</span>
+                    <strong class="text-success">
+                        {{ buku.stok_tersedia }}
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white p-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold mb-1">Eksemplar Buku</h5>
+                <small class="text-muted">
+                    Daftar setiap buku fisik
+                </small>
+            </div>
+
+            <a
+                href="{% url 'petugas:tambah_eksemplar' buku.pk %}"
+                class="btn btn-primary btn-sm"
+            >
+                Tambah Eksemplar
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">Kode Buku</th>
+                        <th>Rak</th>
+                        <th>Kondisi</th>
+                        <th>Status</th>
+                        <th class="text-end p-3">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for eksemplar in buku.eksemplar.all %}
+                        <tr>
+                            <td class="p-3 fw-semibold">
+                                {{ eksemplar.kode_buku }}
+                            </td>
+
+                            <td>
+                                {{ eksemplar.rak.kode_rak }} —
+                                {{ eksemplar.rak.lokasi }}
+                            </td>
+
+                            <td>
+                                {{ eksemplar.get_kondisi_display }}
+                            </td>
+
+                            <td>
+                                {% if eksemplar.status == 'tersedia' %}
+                                    <span class="badge text-bg-success">
+                                        Tersedia
+                                    </span>
+                                {% elif eksemplar.status == 'dipinjam' %}
+                                    <span class="badge text-bg-warning">
+                                        Dipinjam
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-bg-secondary">
+                                        {{ eksemplar.get_status_display }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end p-3">
+                                <a
+                                    href="{% url 'petugas:ubah_eksemplar' eksemplar.pk %}"
+                                    class="btn btn-warning btn-sm"
+                                >
+                                    Ubah
+                                </a>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'petugas:hapus_eksemplar' eksemplar.pk %}"
+                                    class="d-inline"
+                                    onsubmit="return confirm('Hapus eksemplar ini?')"
+                                >
+                                    {% csrf_token %}
+                                    <button class="btn btn-danger btn-sm">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td
+                                colspan="5"
+                                class="text-center text-muted py-5"
+                            >
+                                Belum ada eksemplar buku.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends 'anggota/base_anggota.html' %}
+
+{% block title %}Denda Saya | SIMPEL{% endblock %}
+
+{% block anggota_content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">Informasi Denda</h2>
+    <p class="text-muted mb-0">
+        Pantau tagihan dan riwayat pembayaran denda.
+    </p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded bg-primary-subtle text-primary"
+                        style="width: 50px; height: 50px;"
+                    >
+                        <i class="bi bi-receipt fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">Total Denda</small>
+                        <h4 class="fw-bold mb-0">
+                            Rp{{ total_denda|floatformat:0 }}
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded bg-success-subtle text-success"
+                        style="width: 50px; height: 50px;"
+                    >
+                        <i class="bi bi-check-circle fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">Sudah Dibayar</small>
+                        <h4 class="fw-bold text-success mb-0">
+                            Rp{{ total_dibayar|floatformat:0 }}
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded bg-danger-subtle text-danger"
+                        style="width: 50px; height: 50px;"
+                    >
+                        <i class="bi bi-exclamation-circle fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">Belum Lunas</small>
+                        <h4 class="fw-bold text-danger mb-0">
+                            Rp{{ total_belum_lunas|floatformat:0 }}
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if total_belum_lunas > 0 %}
+    <div class="alert alert-warning">
+        <i class="bi bi-info-circle me-1"></i>
+        Pembayaran denda dilakukan melalui Petugas perpustakaan.
+    </div>
+{% endif %}
+
+<div class="card page-card">
+    <div class="card-header bg-white p-4">
+        <h5 class="fw-bold mb-0">Daftar Denda</h5>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">Buku</th>
+                        <th>Jenis</th>
+                        <th>Nominal</th>
+                        <th>Dibayar</th>
+                        <th>Sisa</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for denda in page_obj %}
+                        <tr>
+                            <td class="p-3">
+                                <div class="fw-semibold">
+                                    {{ denda.pengembalian.detail_peminjaman.eksemplar.buku.judul }}
+                                </div>
+
+                                <small class="text-muted">
+                                    {{ denda.pengembalian.detail_peminjaman.eksemplar.kode_buku }}
+                                </small>
+                            </td>
+
+                            <td>
+                                {{ denda.get_jenis_display }}
+                            </td>
+
+                            <td>
+                                Rp{{ denda.nominal|floatformat:0 }}
+                            </td>
+
+                            <td class="text-success">
+                                Rp{{ denda.total_dibayar|floatformat:0 }}
+                            </td>
+
+                            <td class="fw-semibold text-danger">
+                                Rp{{ denda.sisa_denda|floatformat:0 }}
+                            </td>
+
+                            <td>
+                                {% if denda.status == 'lunas' %}
+                                    <span class="badge text-bg-success">
+                                        Lunas
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-bg-warning">
+                                        Belum Lunas
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% if denda.pembayaran.all %}
+                            <tr>
+                                <td colspan="6" class="bg-light p-3">
+                                    <small class="fw-semibold">
+                                        Riwayat Pembayaran:
+                                    </small>
+
+                                    {% for pembayaran in denda.pembayaran.all %}
+                                        <div class="small text-muted mt-1">
+                                            {{ pembayaran.tanggal_bayar|date:"d M Y" }}
+                                            —
+                                            Rp{{ pembayaran.jumlah_bayar|floatformat:0 }}
+                                            melalui
+                                            {{ pembayaran.get_metode_display }}
+                                        </div>
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                        {% endif %}
+                    {% empty %}
+                        <tr>
+                            <td
+                                colspan="6"
+                                class="text-center py-5"
+                            >
+                                <i class="bi bi-check-circle fs-1 text-success"></i>
+
+                                <h5 class="fw-bold mt-3">
+                                    Tidak Ada Denda
+                                </h5>
+
+                                <p class="text-muted mb-0">
+                                    Kamu tidak mempunyai tagihan denda.
+                                </p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if page_obj.has_other_pages %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?page={{ page_obj.previous_page_number }}"
+                    >
+                        Sebelumnya
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    {{ page_obj.number }} dari
+                    {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?page={{ page_obj.next_page_number }}"
+                    >
+                        Berikutnya
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}

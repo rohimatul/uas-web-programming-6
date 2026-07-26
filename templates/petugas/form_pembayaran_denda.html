@@ -1,0 +1,118 @@
+{% extends 'petugas/base_petugas.html' %}
+
+{% block title %}Pembayaran Denda | SIMPEL{% endblock %}
+
+{% block petugas_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <a
+            href="{% url 'petugas:detail_denda' denda.pk %}"
+            class="text-decoration-none"
+        >
+            <i class="bi bi-arrow-left me-1"></i>
+            Kembali
+        </a>
+
+        <div class="mt-3 mb-4">
+            <h2 class="fw-bold mb-1">Pembayaran Denda</h2>
+            <p class="text-muted mb-0">
+                Catat pembayaran denda anggota.
+            </p>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <small class="text-muted">Anggota</small>
+                        <div class="fw-semibold">
+                            {{ denda.pengembalian.detail_peminjaman.peminjaman.anggota.nama_lengkap }}
+                        </div>
+                        <small>
+                            {{ denda.pengembalian.detail_peminjaman.peminjaman.anggota.nim }}
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Buku</small>
+                        <div class="fw-semibold">
+                            {{ denda.pengembalian.detail_peminjaman.eksemplar.buku.judul }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Total Denda</small>
+                        <div class="fw-semibold">
+                            Rp{{ denda.nominal|floatformat:0 }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Sudah Dibayar</small>
+                        <div class="fw-semibold text-success">
+                            Rp{{ denda.total_dibayar|floatformat:0 }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Sisa Denda</small>
+                        <div class="fw-semibold text-danger">
+                            Rp{{ denda.sisa_denda|floatformat:0 }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% for error in form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                    {% for field in form %}
+                        <div class="mb-4">
+                            <label
+                                for="{{ field.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-flex gap-2">
+                        <button
+                            type="submit"
+                            class="btn btn-success"
+                        >
+                            <i class="bi bi-check-lg me-1"></i>
+                            Simpan Pembayaran
+                        </button>
+
+                        <a
+                            href="{% url 'petugas:detail_denda' denda.pk %}"
+                            class="btn btn-outline-secondary"
+                        >
+                            Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

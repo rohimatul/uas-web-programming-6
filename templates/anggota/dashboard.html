@@ -1,0 +1,347 @@
+{% extends 'anggota/base_anggota.html' %}
+
+{% block title %}Dashboard Anggota | SIMPEL{% endblock %}
+
+{% block anggota_content %}
+<div class="card page-card mb-4 overflow-hidden">
+    <div
+        class="card-body p-4 p-md-5"
+        style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);"
+    >
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-white">
+                <p class="fw-semibold text-white-50 mb-2">
+                    Selamat datang di SIMPEL
+                </p>
+
+                <h2 class="fw-bold">
+                    {{ anggota.nama_lengkap }}
+                </h2>
+
+                <p class="mb-4 text-white-50">
+                    Cari buku, periksa lokasi rak, dan pantau
+                    seluruh aktivitas perpustakaanmu.
+                </p>
+
+                <a
+                    href="{% url 'anggota:katalog' %}"
+                    class="btn btn-light text-primary fw-semibold"
+                >
+                    <i class="bi bi-search me-1"></i>
+                    Jelajahi Katalog
+                </a>
+            </div>
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div
+                    class="rounded-4 p-4"
+                    style="background: rgba(255, 255, 255, 0.14);"
+                >
+                    <small class="text-white-50">NIM</small>
+                    <p class="fw-semibold text-white mb-3">
+                        {{ anggota.nim }}
+                    </p>
+
+                    <small class="text-white-50">
+                        Program Studi
+                    </small>
+                    <p class="fw-semibold text-white mb-3">
+                        {{ anggota.program_studi }}
+                    </p>
+
+                    <small class="text-white-50">
+                        Status Keanggotaan
+                    </small>
+                    <div class="mt-1">
+                        {% if anggota.status == 'aktif' %}
+                            <span class="badge text-bg-success">
+                                Aktif
+                            </span>
+                        {% else %}
+                            <span class="badge text-bg-warning">
+                                {{ anggota.get_status_display }}
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary"
+                        style="width: 50px; height: 50px;"
+                    >
+                        <i class="bi bi-book fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">
+                            Sedang Dipinjam
+                        </small>
+                        <h3 class="fw-bold mb-0">
+                            {{ jumlah_buku_dipinjam }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded-3 bg-success-subtle text-success"
+                        style="width: 50px; height: 50px;"
+                    >
+                        <i class="bi bi-check-circle fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">
+                            Buku Tersedia
+                        </small>
+                        <h3 class="fw-bold mb-0">
+                            {{ jumlah_buku_tersedia }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded-3 bg-info-subtle text-info"
+                        style="width: 50px; height: 50px;"
+                    >
+                        <i class="bi bi-collection fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">
+                            Judul Katalog
+                        </small>
+                        <h3 class="fw-bold mb-0">
+                            {{ jumlah_judul_buku }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <a
+            href="{% url 'anggota:denda' %}"
+            class="text-decoration-none"
+        >
+            <div class="card page-card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div
+                            class="d-flex align-items-center justify-content-center rounded-3 bg-danger-subtle text-danger"
+                            style="width: 50px; height: 50px;"
+                        >
+                            <i class="bi bi-cash-coin fs-4"></i>
+                        </div>
+
+                        <div>
+                            <small class="text-muted">
+                                Denda Belum Lunas
+                            </small>
+                            <h5 class="fw-bold text-danger mb-0">
+                                Rp{{ total_denda_belum_lunas|floatformat:0 }}
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card page-card h-100">
+            <div class="card-header bg-white p-4">
+                <h5 class="fw-bold mb-1">
+                    <i class="bi bi-calendar-event me-2"></i>
+                    Jatuh Tempo Terdekat
+                </h5>
+                <p class="text-muted small mb-0">
+                    Peminjaman yang perlu diperhatikan.
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+                {% if peminjaman_terdekat %}
+                    <div class="mb-4">
+                        {% if peminjaman_terdekat.status == 'terlambat' %}
+                            <span class="badge text-bg-danger mb-3">
+                                Terlambat
+                            </span>
+                        {% else %}
+                            <span class="badge text-bg-warning mb-3">
+                                Sedang Dipinjam
+                            </span>
+                        {% endif %}
+
+                        <h4 class="fw-bold">
+                            {{ peminjaman_terdekat.tanggal_jatuh_tempo|date:"d M Y" }}
+                        </h4>
+
+                        <small class="text-muted">
+                            Buku yang dipinjam:
+                        </small>
+                    </div>
+
+                    <div class="list-group list-group-flush mb-4">
+                        {% for detail in peminjaman_terdekat.detail.all %}
+                            {% if detail.status == 'dipinjam' %}
+                                <div class="list-group-item px-0">
+                                    <div class="fw-semibold">
+                                        {{ detail.eksemplar.buku.judul }}
+                                    </div>
+
+                                    <small class="text-muted">
+                                        {{ detail.eksemplar.kode_buku }}
+                                    </small>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <a
+                        href="{% url 'anggota:riwayat_peminjaman' %}"
+                        class="btn btn-outline-primary w-100"
+                    >
+                        Lihat Riwayat
+                    </a>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-calendar-check fs-1 text-success"></i>
+
+                        <h5 class="fw-bold mt-3">
+                            Tidak Ada Pinjaman Aktif
+                        </h5>
+
+                        <p class="text-muted">
+                            Kamu sedang tidak meminjam buku.
+                        </p>
+
+                        <a
+                            href="{% url 'anggota:katalog' %}"
+                            class="btn btn-primary"
+                        >
+                            Cari Buku
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card page-card h-100">
+            <div class="card-header bg-white p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            <i class="bi bi-clock-history me-2"></i>
+                            Aktivitas Terbaru
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+                            Lima transaksi peminjaman terbaru.
+                        </p>
+                    </div>
+
+                    <a
+                        href="{% url 'anggota:riwayat_peminjaman' %}"
+                        class="btn btn-outline-primary btn-sm"
+                    >
+                        Lihat Semua
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="p-3">Buku</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for peminjaman in riwayat_terbaru %}
+                                <tr>
+                                    <td class="p-3">
+                                        {% for detail in peminjaman.detail.all %}
+                                            <div class="fw-semibold">
+                                                {{ detail.eksemplar.buku.judul }}
+                                            </div>
+
+                                            <small class="text-muted">
+                                                {{ detail.eksemplar.kode_buku }}
+                                            </small>
+
+                                            {% if not forloop.last %}
+                                                <hr class="my-2">
+                                            {% endif %}
+                                        {% endfor %}
+                                    </td>
+
+                                    <td>
+                                        {{ peminjaman.tanggal_pinjam|date:"d M Y" }}
+                                    </td>
+
+                                    <td>
+                                        {% if peminjaman.status == 'aktif' %}
+                                            <span class="badge text-bg-primary">
+                                                Aktif
+                                            </span>
+                                        {% elif peminjaman.status == 'terlambat' %}
+                                            <span class="badge text-bg-danger">
+                                                Terlambat
+                                            </span>
+                                        {% else %}
+                                            <span class="badge text-bg-success">
+                                                Selesai
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td
+                                        colspan="3"
+                                        class="text-center text-muted py-5"
+                                    >
+                                        Belum ada aktivitas peminjaman.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

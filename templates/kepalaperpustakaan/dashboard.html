@@ -1,0 +1,451 @@
+{% extends 'kepalaperpustakaan/base_kepala.html' %}
+
+{% block title %}Dashboard Kepala Perpustakaan | SIMPEL{% endblock %}
+
+{% block kepala_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Dashboard Monitoring</h2>
+        <p class="text-muted mb-0">
+            Ringkasan kondisi dan aktivitas perpustakaan.
+        </p>
+    </div>
+
+    <span class="badge text-bg-success px-3 py-2">
+        Periode {{ awal_bulan|date:"F Y" }}
+    </span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary"
+                        style="width: 52px; height: 52px;"
+                    >
+                        <i class="bi bi-book fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">
+                            Total Judul Buku
+                        </small>
+                        <h3 class="fw-bold mb-0">
+                            {{ total_judul }}
+                        </h3>
+                    </div>
+                </div>
+
+                <small class="text-muted d-block mt-3">
+                    {{ total_eksemplar }} eksemplar fisik
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded-3 bg-success-subtle text-success"
+                        style="width: 52px; height: 52px;"
+                    >
+                        <i class="bi bi-people fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">
+                            Anggota Aktif
+                        </small>
+                        <h3 class="fw-bold mb-0">
+                            {{ anggota_aktif }}
+                        </h3>
+                    </div>
+                </div>
+
+                <small class="text-muted d-block mt-3">
+                    {{ total_petugas }} Petugas aktif
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded-3 bg-info-subtle text-info"
+                        style="width: 52px; height: 52px;"
+                    >
+                        <i class="bi bi-arrow-left-right fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">
+                            Peminjaman Bulan Ini
+                        </small>
+                        <h3 class="fw-bold mb-0">
+                            {{ peminjaman_bulan_ini }}
+                        </h3>
+                    </div>
+                </div>
+
+                <small class="text-muted d-block mt-3">
+                    {{ pengembalian_bulan_ini }} pengembalian
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div
+                        class="d-flex align-items-center justify-content-center rounded-3 bg-danger-subtle text-danger"
+                        style="width: 52px; height: 52px;"
+                    >
+                        <i class="bi bi-cash-coin fs-4"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">
+                            Denda Belum Lunas
+                        </small>
+                        <h5 class="fw-bold text-danger mb-0">
+                            Rp{{ total_denda_belum_lunas|floatformat:0 }}
+                        </h5>
+                    </div>
+                </div>
+
+                <small class="text-danger d-block mt-3">
+                    {{ peminjaman_terlambat }} transaksi terlambat
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-5">
+        <div class="card page-card h-100">
+            <div class="card-header bg-white p-4">
+                <h5 class="fw-bold mb-1">Kondisi Stok Buku</h5>
+                <p class="text-muted small mb-0">
+                    Status seluruh eksemplar perpustakaan.
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+                <div style="height: 260px;">
+                    <canvas id="stokChart"></canvas>
+                </div>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3">
+                            <small class="text-muted">Tersedia</small>
+                            <h5 class="text-success fw-bold mb-0">
+                                {{ buku_tersedia }}
+                            </h5>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3">
+                            <small class="text-muted">Dipinjam</small>
+                            <h5 class="text-primary fw-bold mb-0">
+                                {{ buku_dipinjam }}
+                            </h5>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3">
+                            <small class="text-muted">Perbaikan</small>
+                            <h5 class="text-warning fw-bold mb-0">
+                                {{ buku_perbaikan }}
+                            </h5>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3">
+                            <small class="text-muted">Hilang</small>
+                            <h5 class="text-danger fw-bold mb-0">
+                                {{ buku_hilang }}
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card page-card h-100">
+            <div class="card-header bg-white p-4">
+                <h5 class="fw-bold mb-1">
+                    Buku Paling Sering Dipinjam
+                </h5>
+                <p class="text-muted small mb-0">
+                    Lima koleksi dengan transaksi terbanyak.
+                </p>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="p-3">Peringkat</th>
+                                <th>Judul Buku</th>
+                                <th>Kategori</th>
+                                <th class="text-end p-3">
+                                    Peminjaman
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for buku in buku_populer %}
+                                <tr>
+                                    <td class="p-3">
+                                        <span
+                                            class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success fw-bold"
+                                            style="width: 34px; height: 34px;"
+                                        >
+                                            {{ forloop.counter }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="fw-semibold">
+                                            {{ buku.judul }}
+                                        </div>
+
+                                        <small class="text-muted">
+                                            {% for penulis in buku.penulis.all %}
+                                                {{ penulis.nama }}{% if not forloop.last %}, {% endif %}
+                                            {% empty %}
+                                                -
+                                            {% endfor %}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        {{ buku.kategori.nama }}
+                                    </td>
+
+                                    <td class="text-end p-3">
+                                        <span class="badge text-bg-primary">
+                                            {{ buku.jumlah_dipinjam }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td
+                                        colspan="4"
+                                        class="text-center text-muted py-5"
+                                    >
+                                        Belum ada data peminjaman buku.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card page-card h-100">
+            <div class="card-header bg-white p-4">
+                <h5 class="fw-bold mb-1">
+                    Kinerja Petugas Bulan Ini
+                </h5>
+                <p class="text-muted small mb-0">
+                    Jumlah transaksi yang diproses.
+                </p>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="p-3">Petugas</th>
+                                <th>Peminjaman</th>
+                                <th>Pengembalian</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for petugas in kinerja_petugas %}
+                                <tr>
+                                    <td class="p-3">
+                                        <div class="fw-semibold">
+                                            {{ petugas.nama_lengkap }}
+                                        </div>
+                                        <small class="text-muted">
+                                            {{ petugas.nip }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        {{ petugas.jumlah_peminjaman }}
+                                    </td>
+
+                                    <td>
+                                        {{ petugas.jumlah_pengembalian }}
+                                    </td>
+
+                                    <td>
+                                        <span class="badge text-bg-success">
+                                            {{ petugas.jumlah_peminjaman|add:petugas.jumlah_pengembalian }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td
+                                        colspan="4"
+                                        class="text-center text-muted py-5"
+                                    >
+                                        Belum ada data Petugas.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card page-card h-100">
+            <div class="card-header bg-white p-4">
+                <h5 class="fw-bold mb-1">
+                    Transaksi Terbaru
+                </h5>
+                <p class="text-muted small mb-0">
+                    Lima peminjaman terbaru.
+                </p>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="p-3">Anggota</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for peminjaman in transaksi_terbaru %}
+                                <tr>
+                                    <td class="p-3">
+                                        <div class="fw-semibold">
+                                            {{ peminjaman.anggota.nama_lengkap }}
+                                        </div>
+                                        <small class="text-muted">
+                                            {{ peminjaman.anggota.nim }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        {{ peminjaman.tanggal_pinjam|date:"d M Y" }}
+                                    </td>
+
+                                    <td>
+                                        {% if peminjaman.status == 'aktif' %}
+                                            <span class="badge text-bg-primary">
+                                                Aktif
+                                            </span>
+                                        {% elif peminjaman.status == 'terlambat' %}
+                                            <span class="badge text-bg-danger">
+                                                Terlambat
+                                            </span>
+                                        {% else %}
+                                            <span class="badge text-bg-success">
+                                                Selesai
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td
+                                        colspan="3"
+                                        class="text-center text-muted py-5"
+                                    >
+                                        Belum ada transaksi.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+<script>
+    const stokCanvas = document.getElementById("stokChart");
+
+    new Chart(stokCanvas, {
+        type: "doughnut",
+        data: {
+            labels: [
+                "Tersedia",
+                "Dipinjam",
+                "Perbaikan",
+                "Hilang"
+            ],
+            datasets: [{
+                data: [
+                    {{ buku_tersedia|default:0 }},
+                    {{ buku_dipinjam|default:0 }},
+                    {{ buku_perbaikan|default:0 }},
+                    {{ buku_hilang|default:0 }}
+                ],
+                backgroundColor: [
+                    "#10b981",
+                    "#3b82f6",
+                    "#f59e0b",
+                    "#ef4444"
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "70%",
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

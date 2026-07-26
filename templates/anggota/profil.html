@@ -1,0 +1,264 @@
+{% extends 'anggota/base_anggota.html' %}
+
+{% block title %}Profil Saya | SIMPEL{% endblock %}
+
+{% block anggota_content %}
+<div class="mb-4">
+    <h4 class="fw-bold">
+        <i class="bi bi-person-circle me-2"></i>
+        Profil Saya
+    </h4>
+    <p class="text-muted mb-0">
+        Kelola informasi profil dan keamanan akun Anda.
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4 text-center">
+                <div
+                    class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary mb-3"
+                    style="width: 80px; height: 80px; font-size: 32px;"
+                >
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <h5 class="fw-bold mb-1">
+                    {{ anggota.nama_lengkap }}
+                </h5>
+
+                <p class="text-muted mb-3">
+                    {{ anggota.nim }}
+                </p>
+
+                {% if anggota.status == 'aktif' %}
+                    <span class="badge text-bg-success mb-3">
+                        Aktif
+                    </span>
+                {% else %}
+                    <span class="badge text-bg-warning mb-3">
+                        {{ anggota.get_status_display }}
+                    </span>
+                {% endif %}
+
+                <hr>
+
+                <div class="text-start">
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">
+                            <i class="bi bi-mortarboard me-2"></i>
+                            Program Studi
+                        </span>
+                        <span class="fw-semibold">
+                            {{ anggota.program_studi }}
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">
+                            <i class="bi bi-phone me-2"></i>
+                            WhatsApp
+                        </span>
+                        <span class="fw-semibold">
+                            {{ anggota.no_whatsapp }}
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">
+                            <i class="bi bi-envelope me-2"></i>
+                            Email
+                        </span>
+                        <span class="fw-semibold">
+                            {{ anggota.user.username }}@university.ac.id
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">
+                            <i class="bi bi-calendar me-2"></i>
+                            Terdaftar
+                        </span>
+                        <span class="fw-semibold">
+                            {{ anggota.tanggal_daftar|date:"d M Y" }}
+                        </span>
+                    </div>
+
+                    {% if anggota.alamat %}
+                        <hr>
+                        <div class="py-2">
+                            <span class="text-muted">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                Alamat
+                            </span>
+                            <p class="fw-semibold mb-0 mt-1">
+                                {{ anggota.alamat }}
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card page-card mb-4">
+            <div class="card-header bg-white p-4">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-pencil-square me-2"></i>
+                    Edit Profil
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="ubah_profil" value="1">
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label
+                                for="{{ form_profil.nama_lengkap.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Nama Lengkap
+                            </label>
+                            {{ form_profil.nama_lengkap }}
+                            {% if form_profil.nama_lengkap.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form_profil.nama_lengkap.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label
+                                for="{{ form_profil.program_studi.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Program Studi
+                            </label>
+                            {{ form_profil.program_studi }}
+                            {% if form_profil.program_studi.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form_profil.program_studi.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label
+                                for="{{ form_profil.no_whatsapp.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Nomor WhatsApp
+                            </label>
+                            {{ form_profil.no_whatsapp }}
+                            {% if form_profil.no_whatsapp.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form_profil.no_whatsapp.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-12">
+                            <label
+                                for="{{ form_profil.alamat.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Alamat
+                            </label>
+                            {{ form_profil.alamat }}
+                            {% if form_profil.alamat.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form_profil.alamat.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary mt-3"
+                    >
+                        <i class="bi bi-check-lg me-1"></i>
+                        Simpan Perubahan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card page-card">
+            <div class="card-header bg-white p-4">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-shield-lock me-2"></i>
+                    Ubah Password
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="ubah_password" value="1">
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label
+                                for="{{ form_password.password_lama.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Password Lama
+                            </label>
+                            {{ form_password.password_lama }}
+                            {% if form_password.password_lama.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form_password.password_lama.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label
+                                for="{{ form_password.password_baru1.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Password Baru
+                            </label>
+                            {{ form_password.password_baru1 }}
+                            {% if form_password.password_baru1.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form_password.password_baru1.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label
+                                for="{{ form_password.password_baru2.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Konfirmasi Password Baru
+                            </label>
+                            {{ form_password.password_baru2 }}
+                            {% if form_password.password_baru2.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form_password.password_baru2.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-outline-primary mt-3"
+                    >
+                        <i class="bi bi-key me-1"></i>
+                        Ubah Password
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

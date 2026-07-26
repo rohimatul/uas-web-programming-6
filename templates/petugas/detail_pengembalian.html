@@ -1,0 +1,224 @@
+{% extends 'petugas/base_petugas.html' %}
+
+{% block title %}Detail Pengembalian | SIMPEL{% endblock %}
+
+{% block petugas_content %}
+<a
+    href="{% url 'petugas:daftar_pengembalian' %}"
+    class="text-decoration-none"
+>
+    <i class="bi bi-arrow-left me-1"></i>
+    Kembali ke daftar pengembalian
+</a>
+
+<div class="mt-3 mb-4">
+    <h2 class="fw-bold mb-1">Detail Pengembalian</h2>
+    <p class="text-muted mb-0">
+        Informasi pengembalian dan denda buku.
+    </p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">
+                    <i class="bi bi-person me-2"></i>
+                    Informasi Anggota
+                </h5>
+
+                <small class="text-muted">NIM</small>
+                <p class="fw-semibold">
+                    {{ pengembalian.detail_peminjaman.peminjaman.anggota.nim }}
+                </p>
+
+                <small class="text-muted">Nama Lengkap</small>
+                <p class="fw-semibold">
+                    {{ pengembalian.detail_peminjaman.peminjaman.anggota.nama_lengkap }}
+                </p>
+
+                <small class="text-muted">Program Studi</small>
+                <p class="fw-semibold mb-0">
+                    {{ pengembalian.detail_peminjaman.peminjaman.anggota.program_studi }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">
+                    <i class="bi bi-book me-2"></i>
+                    Informasi Buku
+                </h5>
+
+                <small class="text-muted">Judul</small>
+                <p class="fw-semibold">
+                    {{ pengembalian.detail_peminjaman.eksemplar.buku.judul }}
+                </p>
+
+                <small class="text-muted">Kode Buku</small>
+                <p class="fw-semibold">
+                    {{ pengembalian.detail_peminjaman.eksemplar.kode_buku }}
+                </p>
+
+                <small class="text-muted">Rak</small>
+                <p class="fw-semibold mb-0">
+                    {{ pengembalian.detail_peminjaman.eksemplar.rak.kode_rak }}
+                    —
+                    {{ pengembalian.detail_peminjaman.eksemplar.rak.lokasi }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">
+                    Informasi Pengembalian
+                </h5>
+
+                <small class="text-muted">Tanggal Kembali</small>
+                <p class="fw-semibold">
+                    {{ pengembalian.tanggal_kembali|date:"d M Y H:i" }}
+                </p>
+
+                <small class="text-muted">Keterlambatan</small>
+                <p>
+                    {% if pengembalian.hari_terlambat > 0 %}
+                        <span class="badge text-bg-danger">
+                            {{ pengembalian.hari_terlambat }} hari
+                        </span>
+                    {% else %}
+                        <span class="badge text-bg-success">
+                            Tepat waktu
+                        </span>
+                    {% endif %}
+                </p>
+
+                <small class="text-muted">Kondisi Buku</small>
+                <p class="fw-semibold">
+                    {{ pengembalian.get_kondisi_kembali_display }}
+                </p>
+
+                <small class="text-muted">Diproses Oleh</small>
+                <p class="fw-semibold mb-0">
+                    {{ pengembalian.petugas.nama_lengkap }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4">
+                    Ringkasan Denda
+                </h5>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Total Denda</span>
+                    <strong>
+                        Rp{{ total_denda|floatformat:0 }}
+                    </strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Sudah Dibayar</span>
+                    <strong class="text-success">
+                        Rp{{ total_dibayar|floatformat:0 }}
+                    </strong>
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between">
+                    <span class="fw-semibold">Sisa Denda</span>
+                    <strong class="text-danger">
+                        Rp{{ sisa_denda|floatformat:0 }}
+                    </strong>
+                </div>
+
+                {% if sisa_denda > 0 %}
+                    <div class="alert alert-warning mt-4 mb-0">
+                        Pembayaran denda belum lunas.
+                    </div>
+                {% else %}
+                    <div class="alert alert-success mt-4 mb-0">
+                        Tidak ada tunggakan denda.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white p-3">
+        <h5 class="fw-bold mb-0">Rincian Denda</h5>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">Jenis</th>
+                        <th>Nominal</th>
+                        <th>Sudah Dibayar</th>
+                        <th>Sisa</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for denda in pengembalian.denda.all %}
+                        <tr>
+                            <td class="p-3">
+                                {{ denda.get_jenis_display }}
+                            </td>
+
+                            <td>
+                                Rp{{ denda.nominal|floatformat:0 }}
+                            </td>
+
+                            <td>
+                                Rp{{ denda.total_dibayar|floatformat:0 }}
+                            </td>
+
+                            <td>
+                                Rp{{ denda.sisa_denda|floatformat:0 }}
+                            </td>
+
+                            <td>
+                                {% if denda.status == 'lunas' %}
+                                    <span class="badge text-bg-success">
+                                        Lunas
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-bg-warning">
+                                        Belum Lunas
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td
+                                colspan="5"
+                                class="text-center text-muted py-5"
+                            >
+                                Pengembalian ini tidak memiliki denda.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

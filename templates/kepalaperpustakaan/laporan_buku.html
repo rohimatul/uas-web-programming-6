@@ -1,0 +1,240 @@
+{% extends 'kepalaperpustakaan/base_kepala.html' %}
+
+{% block title %}Laporan Buku | SIMPEL{% endblock %}
+
+{% block kepala_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Laporan Buku</h2>
+        <p class="text-muted mb-0">
+            Monitoring koleksi dan kondisi stok perpustakaan.
+        </p>
+    </div>
+
+    <button
+        type="button"
+        class="btn btn-outline-success"
+        onclick="window.print()"
+    >
+        <i class="bi bi-printer me-1"></i>
+        Cetak
+    </button>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-2">
+        <div class="card page-card h-100">
+            <div class="card-body p-3">
+                <small class="text-muted">Judul Buku</small>
+                <h3 class="fw-bold mb-0">
+                    {{ ringkasan.total_judul }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-2">
+        <div class="card page-card h-100">
+            <div class="card-body p-3">
+                <small class="text-muted">Eksemplar</small>
+                <h3 class="fw-bold mb-0">
+                    {{ ringkasan.total_eksemplar }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-2">
+        <div class="card page-card h-100">
+            <div class="card-body p-3">
+                <small class="text-muted">Tersedia</small>
+                <h3 class="fw-bold text-success mb-0">
+                    {{ ringkasan.tersedia }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-2">
+        <div class="card page-card h-100">
+            <div class="card-body p-3">
+                <small class="text-muted">Dipinjam</small>
+                <h3 class="fw-bold text-primary mb-0">
+                    {{ ringkasan.dipinjam }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-2">
+        <div class="card page-card h-100">
+            <div class="card-body p-3">
+                <small class="text-muted">Perbaikan</small>
+                <h3 class="fw-bold text-warning mb-0">
+                    {{ ringkasan.perbaikan }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-2">
+        <div class="card page-card h-100">
+            <div class="card-body p-3">
+                <small class="text-muted">Hilang</small>
+                <h3 class="fw-bold text-danger mb-0">
+                    {{ ringkasan.hilang }}
+                </h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card page-card mb-4">
+    <div class="card-body p-3">
+        <form method="get" class="row g-3">
+            <div class="col-md-7">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ pencarian }}"
+                    class="form-control"
+                    placeholder="Cari judul, ISBN, penulis, atau penerbit"
+                >
+            </div>
+
+            <div class="col-md-3">
+                <select name="kategori" class="form-select">
+                    <option value="">Semua kategori</option>
+
+                    {% for kategori in daftar_kategori %}
+                        <option
+                            value="{{ kategori.pk }}"
+                            {% if kategori.pk|stringformat:"s" == kategori_aktif %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ kategori.nama }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2 d-grid">
+                <button class="btn btn-success">
+                    <i class="bi bi-search me-1"></i>
+                    Cari
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card page-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">Buku</th>
+                        <th>Kategori</th>
+                        <th>Penerbit</th>
+                        <th>Total</th>
+                        <th>Tersedia</th>
+                        <th>Dipinjam</th>
+                        <th>Perbaikan</th>
+                        <th>Hilang</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for buku in page_obj %}
+                        <tr>
+                            <td class="p-3">
+                                <div class="fw-semibold">
+                                    {{ buku.judul }}
+                                </div>
+
+                                <small class="text-muted">
+                                    {{ buku.isbn|default:"Tanpa ISBN" }}
+                                </small>
+
+                                <div class="small text-muted">
+                                    {% for penulis in buku.penulis.all %}
+                                        {{ penulis.nama }}{% if not forloop.last %}, {% endif %}
+                                    {% empty %}
+                                        -
+                                    {% endfor %}
+                                </div>
+                            </td>
+
+                            <td>{{ buku.kategori.nama }}</td>
+                            <td>{{ buku.penerbit|default:"-" }}</td>
+                            <td>{{ buku.jumlah_eksemplar }}</td>
+
+                            <td class="text-success fw-semibold">
+                                {{ buku.jumlah_tersedia }}
+                            </td>
+
+                            <td class="text-primary fw-semibold">
+                                {{ buku.jumlah_dipinjam }}
+                            </td>
+
+                            <td class="text-warning fw-semibold">
+                                {{ buku.jumlah_perbaikan }}
+                            </td>
+
+                            <td class="text-danger fw-semibold">
+                                {{ buku.jumlah_hilang }}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td
+                                colspan="8"
+                                class="text-center text-muted py-5"
+                            >
+                                Data buku tidak ditemukan.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if page_obj.has_other_pages %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?page={{ page_obj.previous_page_number }}&q={{ pencarian|urlencode }}&kategori={{ kategori_aktif }}"
+                    >
+                        Sebelumnya
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    {{ page_obj.number }} dari
+                    {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?page={{ page_obj.next_page_number }}&q={{ pencarian|urlencode }}&kategori={{ kategori_aktif }}"
+                    >
+                        Berikutnya
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}

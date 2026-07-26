@@ -1,0 +1,159 @@
+{% extends 'kepalaperpustakaan/base_kepala.html' %}
+
+{% block title %}Kebijakan Perpustakaan | SIMPEL{% endblock %}
+
+{% block kepala_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Kebijakan Perpustakaan</h2>
+        <p class="text-muted mb-0">
+            Aturan peminjaman, denda, dan batas buku yang berlaku.
+        </p>
+    </div>
+
+    <a
+        href="{% url 'kepalaperpustakaan:tambah_kebijakan' %}"
+        class="btn btn-success"
+    >
+        <i class="bi bi-plus-lg me-1"></i>
+        Tambah Kebijakan
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for kebijakan in daftar_kebijakan %}
+        <div class="col-lg-6">
+            <div class="card page-card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                        <div>
+                            <h5 class="fw-bold mb-1">
+                                {{ kebijakan.nama_kebijakan }}
+                            </h5>
+
+                            <small class="text-muted">
+                                Berlaku sejak
+                                {{ kebijakan.tanggal_berlaku|date:"d M Y" }}
+                            </small>
+                        </div>
+
+                        {% if kebijakan.aktif %}
+                            <span class="badge text-bg-success fs-6">
+                                Aktif
+                            </span>
+                        {% else %}
+                            <span class="badge text-bg-secondary fs-6">
+                                Nonaktif
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <small class="text-muted">
+                                Maks. Buku
+                            </small>
+                            <div class="fw-semibold">
+                                {{ kebijakan.maksimal_buku }} eksemplar
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-muted">
+                                Lama Peminjaman
+                            </small>
+                            <div class="fw-semibold">
+                                {{ kebijakan.lama_peminjaman_hari }} hari
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-muted">
+                                Denda per Hari
+                            </small>
+                            <div class="fw-semibold">
+                                Rp{{ kebijakan.denda_per_hari|floatformat:0 }}
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-muted">
+                                Pengingat Sebelum Jatuh Tempo
+                            </small>
+                            <div class="fw-semibold">
+                                {{ kebijakan.pengingat_sebelum_jatuh_tempo }} hari
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <small class="text-muted">
+                            Ditetapkan oleh
+                        </small>
+                        <div class="fw-semibold">
+                            {{ kebijakan.ditetapkan_oleh.nama_lengkap }}
+                        </div>
+                    </div>
+
+                    {% if kebijakan.tanggal_selesai %}
+                        <div class="mb-4">
+                            <small class="text-muted">
+                                Berlaku hingga
+                            </small>
+                            <div class="fw-semibold">
+                                {{ kebijakan.tanggal_selesai|date:"d M Y" }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if kebijakan.keterangan %}
+                        <div class="bg-light rounded p-3 mb-4">
+                            {{ kebijakan.keterangan }}
+                        </div>
+                    {% endif %}
+
+                    <div class="d-flex gap-2">
+                        <a
+                            href="{% url 'kepalaperpustakaan:ubah_kebijakan' kebijakan.pk %}"
+                            class="btn btn-warning btn-sm"
+                        >
+                            Ubah
+                        </a>
+
+                        <form
+                            method="post"
+                            action="{% url 'kepalaperpustakaan:hapus_kebijakan' kebijakan.pk %}"
+                            onsubmit="return confirm('Hapus kebijakan ini?')"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger btn-sm"
+                            >
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="card page-card">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-sliders fs-1 text-muted"></i>
+
+                    <h5 class="fw-bold mt-3">
+                        Belum Ada Kebijakan
+                    </h5>
+
+                    <p class="text-muted">
+                        Tetapkan kebijakan perpustakaan baru.
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

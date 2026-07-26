@@ -1,0 +1,81 @@
+{% extends 'petugas/base_petugas.html' %}
+
+{% block title %}Data Master | SIMPEL{% endblock %}
+
+{% block petugas_content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">Data Master</h2>
+    <p class="text-muted">
+        Kelola data pendukung koleksi perpustakaan.
+    </p>
+</div>
+
+<div class="row g-4">
+    {% for section in sections %}
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0">
+                            {{ section.judul }}
+                        </h5>
+
+                        <a
+                            href="{% url 'petugas:tambah_master' section.jenis %}"
+                            class="btn btn-primary btn-sm"
+                        >
+                            Tambah
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <tbody>
+                                {% for item in section.data %}
+                                    <tr>
+                                        <td class="p-3">
+                                            {{ item }}
+                                        </td>
+
+                                        <td class="p-3 text-end">
+                                            <a
+                                                href="{% url 'petugas:ubah_master' section.jenis item.pk %}"
+                                                class="btn btn-warning btn-sm"
+                                            >
+                                                Ubah
+                                            </a>
+
+                                            <form
+                                                method="post"
+                                                action="{% url 'petugas:hapus_master' section.jenis item.pk %}"
+                                                class="d-inline"
+                                                onsubmit="return confirm('Hapus data ini?')"
+                                            >
+                                                {% csrf_token %}
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-danger btn-sm"
+                                                >
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td class="text-center text-muted py-4">
+                                            Belum ada data.
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
