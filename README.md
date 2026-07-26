@@ -86,6 +86,13 @@ Buka aplikasi melalui:
 ```text
 http://localhost:4000/
 ```
+## Akun Pengujian
+
+| Hak Akses | Username/NIM | Password |
+|---|---|---|
+| Anggota | `2421400017` | `rohi2803` |
+| Petugas | `anita` | `H!hs@vVhU2aW%` |
+| Kepala Perpustakaan | `Fahri` | `%JfL2wQX3qh5!` |
 
 ## Anggota Kelompok
 
