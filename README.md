@@ -91,11 +91,10 @@ http://localhost:4000/
 
 | Nama | NIM |
 |---|---|
-Rohimatul Munibah	2421400017
-Lailia Rohmatul Ula	2421400049
-Fiska Febriyanti	2421400103
-Yulia Pamilu Wati	2421400085
-
+|Rohimatul Munibah|2421400017|
+|Lailia Rohmatul Ula|2421400049|
+|Fiska Febriyanti|2421400103|
+|Yulia Pamilu Wati|2421400085|
 
 ## Mata Kuliah
 
