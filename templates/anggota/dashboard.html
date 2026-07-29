@@ -1,4 +1,5 @@
 {% extends 'anggota/base_anggota.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Dashboard Anggota | SIMPEL{% endblock %}
 
@@ -23,13 +24,23 @@
                     seluruh aktivitas perpustakaanmu.
                 </p>
 
-                <a
-                    href="{% url 'anggota:katalog' %}"
-                    class="btn btn-light text-primary fw-semibold"
-                >
-                    <i class="bi bi-search me-1"></i>
-                    Jelajahi Katalog
-                </a>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a
+                        href="{% url 'anggota:katalog' %}"
+                        class="btn btn-light text-primary fw-semibold"
+                    >
+                        <i class="bi bi-search me-1"></i>
+                        Jelajahi Katalog
+                    </a>
+
+                    <a
+                        href="{% url 'anggota:kartu' %}"
+                        class="btn btn-outline-light fw-semibold"
+                    >
+                        <i class="bi bi-wallet2 me-1"></i>
+                        Kartu Anggota
+                    </a>
+                </div>
             </div>
 
             <div class="col-lg-4 mt-4 mt-lg-0">
@@ -162,7 +173,7 @@
                                 Denda Belum Lunas
                             </small>
                             <h5 class="fw-bold text-danger mb-0">
-                                Rp{{ total_denda_belum_lunas|floatformat:0 }}
+                                {{ total_denda_belum_lunas|rupiah }}
                             </h5>
                         </div>
                     </div>

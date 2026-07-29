@@ -480,6 +480,14 @@
             </div>
 
             <div class="login-card">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}" style="border: 1px solid #86cf9c; background: #d4edda; color: #155724;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
                 {% for error in form.non_field_errors %}
                     <div class="alert alert-error">
                         {{ error }}
@@ -494,7 +502,7 @@
                             for="{{ form.nim.id_for_label }}"
                             class="form-label"
                         >
-                            NIM
+                            Username / NIM
                         </label>
 
                         {{ form.nim }}
@@ -651,8 +659,8 @@
                 </p>
 
                 <p class="verification-note">
-                    Akun anggota perlu diverifikasi Petugas
-                    sebelum dapat digunakan.
+                    Akun langsung aktif setelah registrasi.
+                    Jika tidak digunakan dalam 365 hari, akun akan dinonaktifkan.
                 </p>
             </div>
         </div>

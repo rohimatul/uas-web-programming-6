@@ -7,7 +7,7 @@ class LoginForm(forms.Form):
         widget=forms.TextInput(attrs={
             'class': 'form-control',
             'placeholder': 'Masukkan username atau NIM',
-            'autofocusocus': True,
+            'autofocus': True,
         })
     )
     password = forms.CharField(

@@ -8,6 +8,7 @@ from . import views_transaksi
 from . import views_anggota
 
 
+
 app_name = 'petugas'
 
 urlpatterns = [
@@ -16,18 +17,6 @@ urlpatterns = [
         'petugas/',
         views.dashboard_petugas,
         name='dashboard'
-    ),
-
-    # Verifikasi Anggota
-    path(
-        'petugas/verifikasi-anggota/',
-        views.daftar_verifikasi_anggota,
-        name='verifikasi_anggota'
-    ),
-    path(
-        'petugas/verifikasi-anggota/<int:anggota_id>/proses/',
-        views.proses_verifikasi_anggota,
-        name='proses_verifikasi_anggota'
     ),
 
     # Data Master
@@ -102,11 +91,6 @@ urlpatterns = [
         name='daftar_peminjaman'
     ),
     path(
-        'petugas/peminjaman/tambah/',
-        views_transaksi.tambah_peminjaman,
-        name='tambah_peminjaman'
-    ),
-    path(
         'petugas/peminjaman/<int:pk>/',
         views_transaksi.detail_peminjaman,
         name='detail_peminjaman'
@@ -143,7 +127,7 @@ urlpatterns = [
         views_denda.bayar_denda,
         name='bayar_denda'
     ),
-        # Data Anggota
+    # Data Anggota
     path(
         'petugas/anggota/',
         views_anggota.daftar_anggota,
@@ -158,5 +142,12 @@ urlpatterns = [
         'petugas/anggota/<int:pk>/status/',
         views_anggota.ubah_status_anggota,
         name='ubah_status_anggota'
+    ),
+
+    # Absensi Harian
+    path(
+        'petugas/absensi/',
+        views.absensi_harian,
+        name='absensi_harian'
     ),
 ]

@@ -1,0 +1,126 @@
+{% extends 'anggota/base_anggota.html' %}
+
+{% block title %}Pinjam Buku | SIMPEL{% endblock %}
+
+{% block anggota_content %}
+<div class="mb-4">
+    <h4 class="fw-bold">
+        <i class="bi bi-box-arrow-right me-2"></i>
+        Pinjam Buku
+    </h4>
+    <p class="text-muted mb-0">
+        Pilih eksemplar buku yang akan dipinjam.
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div
+                    class="rounded-3 mb-3 d-flex align-items-center justify-content-center text-white fw-bold"
+                    style="height: 160px; background: linear-gradient(135deg, #1d4ed8, #3b82f6); font-size: 48px;"
+                >
+                    {{ buku.judul|first|upper }}
+                </div>
+
+                <h5 class="fw-bold">{{ buku.judul }}</h5>
+
+                <p class="text-muted small">
+                    {% for penulis in buku.penulis.all %}
+                        {{ penulis.nama }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+
+                <hr>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <small class="text-muted">ISBN</small>
+                    <span class="fw-semibold">{{ buku.isbn|default:"-" }}</span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <small class="text-muted">Jatuh Tempo</small>
+                    <span class="fw-semibold">{{ tanggal_jatuh_tempo|date:"d M Y" }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white p-4">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-bookmark-check me-2"></i>
+                        Pilih Eksemplar
+                    </h5>
+                </div>
+
+                <div class="card-body p-0">
+                    {% if eksemplar_tersedia %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 50px;"></th>
+                                        <th>Kode Buku</th>
+                                        <th>Rak</th>
+                                        <th>Lokasi</th>
+                                        <th>Kondisi</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for eksemplar in eksemplar_tersedia %}
+                                        <tr>
+                                            <td class="text-center">
+                                                <input
+                                                    type="radio"
+                                                    name="eksemplar"
+                                                    value="{{ eksemplar.id }}"
+                                                    class="form-check-input"
+                                                    {% if forloop.first %}checked{% endif %}
+                                                    required
+                                                >
+                                            </td>
+                                            <td class="fw-semibold">
+                                                {{ eksemplar.kode_buku }}
+                                            </td>
+                                            <td>{{ eksemplar.rak.kode_rak }}</td>
+                                            <td>{{ eksemplar.rak.lokasi }}</td>
+                                            <td>{{ eksemplar.get_kondisi_display }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="p-4 text-center text-muted">
+                            Tidak ada eksemplar tersedia untuk dipinjam.
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-footer bg-white p-4">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i>
+                            Konfirmasi Pinjam
+                        </button>
+
+                        <a
+                            href="{% url 'anggota:detail_buku' buku.pk %}"
+                            class="btn btn-outline-secondary"
+                        >
+                            Batal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

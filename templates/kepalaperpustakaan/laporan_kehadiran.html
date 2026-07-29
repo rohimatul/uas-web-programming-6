@@ -1,0 +1,230 @@
+{% extends 'kepalaperpustakaan/base_kepala.html' %}
+
+{% block title %}Laporan Kehadiran | SIMPEL{% endblock %}
+
+{% block kepala_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">
+            <i class="bi bi-clipboard-data me-2"></i>
+            Laporan Kehadiran
+        </h3>
+        <p class="text-muted mb-0">
+            Data kunjungan dan kehadiran perpustakaan.
+        </p>
+    </div>
+    <button onclick="window.print()" class="btn btn-success">
+        <i class="bi bi-printer me-1"></i>
+        Cetak Laporan
+    </button>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary" style="width: 52px; height: 52px;">
+                        <i class="bi bi-people fs-4"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Total Kunjungan</small>
+                        <h3 class="fw-bold mb-0">{{ total_kunjungan }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-success-subtle text-success" style="width: 52px; height: 52px;">
+                        <i class="bi bi-person-check-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Anggota</small>
+                        <h3 class="fw-bold mb-0">{{ jumlah_anggota }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-info-subtle text-info" style="width: 52px; height: 52px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Tamu</small>
+                        <h3 class="fw-bold mb-0">{{ jumlah_tamu }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card page-card mb-4 print-hide">
+    <div class="card-header bg-white p-4">
+        <h5 class="fw-bold mb-1">
+            <i class="bi bi-funnel me-2"></i>
+            Filter Tanggal
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Tanggal Mulai</label>
+                <input type="date" name="tanggal_mulai" class="form-control" value="{{ tanggal_mulai }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Tanggal Selesai</label>
+                <input type="date" name="tanggal_selesai" class="form-control" value="{{ tanggal_selesai }}">
+            </div>
+            <div class="col-md-4 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search me-1"></i>
+                    Tampilkan
+                </button>
+                <a href="{% url 'kepalaperpustakaan:laporan_kehadiran' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if per_hari %}
+<div class="card page-card mb-4">
+    <div class="card-header bg-white p-4">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-bar-chart-line me-2"></i>
+            Tren Kunjungan per Hari
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">Tanggal</th>
+                        <th class="text-center">Jumlah Kunjungan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hari in per_hari %}
+                        <tr>
+                            <td class="p-3 fw-semibold">{{ hari.tanggal|date:"l, d F Y" }}</td>
+                            <td class="text-center">
+                                <span class="badge bg-primary rounded-pill fs-6 px-3">{{ hari.total }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="card page-card">
+    <div class="card-header bg-white p-4">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-list-ol me-2"></i>
+            Detail Kunjungan
+        </h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">No</th>
+                        <th>Nama</th>
+                        <th>Status</th>
+                        <th>Instansi</th>
+                        <th>Keperluan</th>
+                        <th>Tanggal</th>
+                        <th>Jam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for kehadiran in daftar_hadir %}
+                        <tr>
+                            <td class="p-3">{{ forloop.counter }}</td>
+                            <td>
+                                <div class="fw-semibold">{{ kehadiran.nama }}</div>
+                                {% if kehadiran.nim %}
+                                    <small class="text-muted">{{ kehadiran.nim }}</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if kehadiran.jenis_pengunjung == 'anggota' %}
+                                    <span class="badge bg-success">Anggota</span>
+                                {% else %}
+                                    <span class="badge bg-info">Tamu</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if kehadiran.jenis_pengunjung == 'tamu' %}
+                                    {{ kehadiran.get_instansi_display }}
+                                    {% if kehadiran.instansi_lainnya %}
+                                        <small class="text-muted d-block">({{ kehadiran.instansi_lainnya }})</small>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-wrap" style="max-width: 200px;">{{ kehadiran.keperluan|truncatewords:10 }}</td>
+                            <td>{{ kehadiran.waktu_masuk|date:"d M Y" }}</td>
+                            <td><span class="fw-semibold">{{ kehadiran.waktu_masuk|date:"H:i" }}</span></td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-5">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                Belum ada data kehadiran.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<style>
+    @media print {
+        body {
+            background: white !important;
+        }
+        .sidebar, .topbar, .main-footer, .print-hide {
+            display: none !important;
+        }
+        .main-wrapper, .main-content {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .card {
+            border: 1px solid #ccc !important;
+            box-shadow: none !important;
+            break-inside: avoid;
+        }
+        .card-header {
+            background: #f8f9fa !important;
+        }
+        .badge {
+            border: 1px solid #333 !important;
+            color: #000 !important;
+        }
+        .bg-success { background: #d4edda !important; }
+        .bg-info { background: #d1ecf1 !important; }
+        .bg-primary { background: #cfe2ff !important; }
+    }
+</style>
+{% endblock %}

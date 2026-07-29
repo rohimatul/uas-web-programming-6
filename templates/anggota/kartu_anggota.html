@@ -1,0 +1,188 @@
+{% extends 'anggota/base_anggota.html' %}
+
+{% block title %}Kartu Anggota | SIMPEL{% endblock %}
+
+{% block anggota_content %}
+<div class="mb-4">
+    <h4 class="fw-bold">
+        <i class="bi bi-wallet2 me-2"></i>
+        Kartu Keanggotaan
+    </h4>
+    <p class="text-muted mb-0">
+        Kartu identitas anggota perpustakaan SIMPEL.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <div class="card border-0 rounded-4 shadow-sm" id="kartuAnggota">
+            <div class="card-body p-0">
+                <div
+                    class="rounded-top-4 p-4 text-white text-center position-relative overflow-hidden"
+                    style="background: linear-gradient(135deg, #1e3a8a, #2563eb);"
+                >
+                    <div
+                        class="position-absolute top-0 end-0 opacity-10"
+                        style="font-size: 160px; line-height: 1; transform: translate(20%, -20%);"
+                    >
+                        <i class="bi bi-book-half"></i>
+                    </div>
+
+                    <div
+                        class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white bg-opacity-20 mb-3"
+                        style="width: 90px; height: 90px; backdrop-filter: blur(4px); border: 2px solid rgba(255,255,255,0.3);"
+                    >
+                        <span style="font-size: 36px; font-weight: 800; color: white;">
+                            {{ anggota.nama_lengkap|first|upper }}
+                        </span>
+                    </div>
+
+                    <h5 class="fw-bold mb-1 text-white">
+                        {{ anggota.nama_lengkap }}
+                    </h5>
+                    <p class="mb-0 text-white-50">
+                        {{ anggota.nim }}
+                    </p>
+                </div>
+
+                <div class="p-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <small class="text-muted text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.5px;">
+                                NIM
+                            </small>
+                            <p class="fw-bold mb-0">
+                                {{ anggota.nim }}
+                            </p>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-muted text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.5px;">
+                                Status
+                            </small>
+                            <div>
+                                {% if anggota.status == 'aktif' %}
+                                    <span class="badge bg-success">Aktif</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">{{ anggota.get_status_display }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-muted text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.5px;">
+                                Program Studi
+                            </small>
+                            <p class="fw-bold mb-0 small">
+                                {{ anggota.program_studi }}
+                            </p>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-muted text-uppercase fw-semibold" style="font-size: 10px; letter-spacing: 0.5px;">
+                                Masa Berlaku
+                            </small>
+                            <p class="fw-bold mb-0 small">
+                                {{ masa_berlaku|date:"d M Y" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-center py-3 border-top">
+                        <svg id="barcodeTarget"></svg>
+                    </div>
+
+                    <div class="border-top pt-3 d-flex justify-content-between align-items-center">
+                        <div>
+                            <small class="text-muted d-block" style="font-size: 10px;">
+                                Terdaftar sejak
+                            </small>
+                            <span class="fw-semibold small">
+                                {{ anggota.tanggal_daftar|date:"d M Y" }}
+                            </span>
+                        </div>
+
+                        <div class="text-end">
+                            <small class="text-muted d-block" style="font-size: 10px;">
+                                {{ anggota.nim }}
+                            </small>
+                            <span class="fw-bold text-primary" style="font-family: monospace; font-size: 13px; letter-spacing: 2px;">
+                                {{ anggota.nim|slice:":8"|upper }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button
+                class="btn btn-primary"
+                onclick="window.print()"
+            >
+                <i class="bi bi-printer me-1"></i>
+                Cetak Kartu
+            </button>
+
+            <a
+                href="{% url 'anggota:profil' %}"
+                class="btn btn-outline-secondary ms-2"
+            >
+                <i class="bi bi-pencil me-1"></i>
+                Edit Profil
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<style>
+    @media print {
+        .main-navbar,
+        .main-footer,
+        .btn,
+        .mb-4:first-child {
+            display: none !important;
+        }
+
+        .main-content {
+            padding: 0 !important;
+            min-height: auto !important;
+        }
+
+        .container {
+            max-width: 100% !important;
+            padding: 0 !important;
+        }
+
+        .row {
+            margin: 0 !important;
+        }
+
+        #kartuAnggota {
+            box-shadow: none !important;
+            border: 2px solid #ddd !important;
+            max-width: 400px !important;
+            margin: 20px auto !important;
+        }
+
+        .rounded-top-4 {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+    }
+</style>
+<script>
+    JsBarcode('#barcodeTarget', '{{ anggota.nim }}', {
+        format: 'CODE128',
+        width: 1.5,
+        height: 40,
+        displayValue: true,
+        fontSize: 12,
+        margin: 0,
+        background: '#ffffff',
+    });
+</script>
+{% endblock %}

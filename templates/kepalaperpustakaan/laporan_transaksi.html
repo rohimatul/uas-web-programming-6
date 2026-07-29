@@ -1,4 +1,5 @@
 {% extends 'kepalaperpustakaan/base_kepala.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Laporan Transaksi | SIMPEL{% endblock %}
 
@@ -120,7 +121,7 @@
             <div class="card-body p-3">
                 <small class="text-muted">Total Denda</small>
                 <h6 class="fw-bold text-danger mb-0">
-                    Rp{{ total_denda|floatformat:0 }}
+                    {{ total_denda|rupiah }}
                 </h6>
             </div>
         </div>
@@ -131,7 +132,7 @@
             <div class="card-body p-3">
                 <small class="text-muted">Pembayaran</small>
                 <h6 class="fw-bold text-success mb-0">
-                    Rp{{ total_pembayaran|floatformat:0 }}
+                    {{ total_pembayaran|rupiah }}
                 </h6>
             </div>
         </div>

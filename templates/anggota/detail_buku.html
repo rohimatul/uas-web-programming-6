@@ -105,9 +105,14 @@
                 </table>
             </div>
 
-            <div class="alert alert-info mb-0">
-                Datang ke perpustakaan, ambil buku pada rak
-                tersebut, kemudian bawa ke meja Petugas.
+            <div class="d-flex justify-content-end">
+                <a
+                    href="{% url 'anggota:pinjam_buku' buku.pk %}"
+                    class="btn btn-primary"
+                >
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Pinjam Online
+                </a>
             </div>
         {% else %}
             <div class="alert alert-warning mt-3 mb-0">

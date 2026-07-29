@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'anggota',
     'petugas',
     'kepalaperpustakaan',
+    'kehadiran',
 ]
 
 MIDDLEWARE = [

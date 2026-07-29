@@ -1,4 +1,5 @@
 {% extends 'anggota/base_anggota.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Denda Saya | SIMPEL{% endblock %}
 
@@ -25,7 +26,7 @@
                     <div>
                         <small class="text-muted">Total Denda</small>
                         <h4 class="fw-bold mb-0">
-                            Rp{{ total_denda|floatformat:0 }}
+                            {{ total_denda|rupiah }}
                         </h4>
                     </div>
                 </div>
@@ -47,7 +48,7 @@
                     <div>
                         <small class="text-muted">Sudah Dibayar</small>
                         <h4 class="fw-bold text-success mb-0">
-                            Rp{{ total_dibayar|floatformat:0 }}
+                            {{ total_dibayar|rupiah }}
                         </h4>
                     </div>
                 </div>
@@ -69,7 +70,7 @@
                     <div>
                         <small class="text-muted">Belum Lunas</small>
                         <h4 class="fw-bold text-danger mb-0">
-                            Rp{{ total_belum_lunas|floatformat:0 }}
+                            {{ total_belum_lunas|rupiah }}
                         </h4>
                     </div>
                 </div>
@@ -122,15 +123,15 @@
                             </td>
 
                             <td>
-                                Rp{{ denda.nominal|floatformat:0 }}
+                                {{ denda.nominal|rupiah }}
                             </td>
 
                             <td class="text-success">
-                                Rp{{ denda.total_dibayar|floatformat:0 }}
+                                {{ denda.total_dibayar|rupiah }}
                             </td>
 
                             <td class="fw-semibold text-danger">
-                                Rp{{ denda.sisa_denda|floatformat:0 }}
+                                {{ denda.sisa_denda|rupiah }}
                             </td>
 
                             <td>
@@ -157,7 +158,7 @@
                                         <div class="small text-muted mt-1">
                                             {{ pembayaran.tanggal_bayar|date:"d M Y" }}
                                             —
-                                            Rp{{ pembayaran.jumlah_bayar|floatformat:0 }}
+                                            {{ pembayaran.jumlah_bayar|rupiah }}
                                             melalui
                                             {{ pembayaran.get_metode_display }}
                                         </div>

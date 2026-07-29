@@ -16,7 +16,7 @@ class PembayaranDendaForm(forms.Form):
         widget=forms.NumberInput(attrs={
             'class': 'form-control',
             'placeholder': 'Masukkan jumlah pembayaran',
-            'step': '1000',
+            'step': 'any',
         })
     )
     metode = forms.ChoiceField(

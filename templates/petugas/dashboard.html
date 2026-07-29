@@ -12,13 +12,73 @@
 
 <div class="row g-4 mb-4">
     <div class="col-md-6 col-xl-3">
-        <div class="card border-0 shadow-sm h-100">
+        <div class="card border-0 shadow-sm h-100 border-start border-success border-4">
             <div class="card-body">
                 <div class="text-muted mb-2">
-                    Total Buku
+                    <i class="bi bi-check-circle-fill text-success me-1"></i>
+                    Tersedia
                 </div>
-                <h2 class="mb-0">
-                    {{ total_buku|default:0 }}
+                <h2 class="mb-0 text-success">
+                    {{ buku_tersedia|default:0 }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100 border-start border-primary border-4">
+            <div class="card-body">
+                <div class="text-muted mb-2">
+                    <i class="bi bi-book-fill text-primary me-1"></i>
+                    Dipinjam
+                </div>
+                <h2 class="mb-0 text-primary">
+                    {{ buku_dipinjam|default:0 }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100 border-start border-warning border-4">
+            <div class="card-body">
+                <div class="text-muted mb-2">
+                    <i class="bi bi-tools text-warning me-1"></i>
+                    Perbaikan
+                </div>
+                <h2 class="mb-0 text-warning">
+                    {{ buku_perbaikan|default:0 }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100 border-start border-danger border-4">
+            <div class="card-body">
+                <div class="text-muted mb-2">
+                    <i class="bi bi-x-circle-fill text-danger me-1"></i>
+                    Hilang
+                </div>
+                <h2 class="mb-0 text-danger">
+                    {{ buku_hilang|default:0 }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100 border-start border-info border-4">
+            <div class="card-body">
+                <div class="text-muted mb-2">
+                    <i class="bi bi-clipboard-check-fill text-info me-1"></i>
+                    Pengunjung Hari Ini
+                </div>
+                <h2 class="mb-0 text-info">
+                    {{ hadir_hari_ini|default:0 }}
                 </h2>
             </div>
         </div>
@@ -28,6 +88,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body">
                 <div class="text-muted mb-2">
+                    <i class="bi bi-arrow-right-circle me-1"></i>
                     Peminjaman Aktif
                 </div>
                 <h2 class="mb-0">
@@ -41,6 +102,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body">
                 <div class="text-muted mb-2">
+                    <i class="bi bi-exclamation-triangle me-1"></i>
                     Buku Terlambat
                 </div>
                 <h2 class="mb-0 text-danger">
@@ -54,6 +116,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body">
                 <div class="text-muted mb-2">
+                    <i class="bi bi-cash-coin me-1"></i>
                     Denda Belum Lunas
                 </div>
                 <h2 class="mb-0 text-warning">
@@ -62,6 +125,7 @@
             </div>
         </div>
     </div>
+
 </div>
 
 <div class="card border-0 shadow-sm">
@@ -83,7 +147,7 @@
 
             <div class="col-md-6 col-xl-3">
                 <a
-                    href="{% url 'petugas:tambah_peminjaman' %}"
+                    href="{% url 'petugas:daftar_peminjaman' %}"
                     class="btn btn-outline-success w-100 py-3"
                 >
                     <i class="bi bi-box-arrow-right d-block fs-3 mb-2"></i>
@@ -103,11 +167,21 @@
 
             <div class="col-md-6 col-xl-3">
                 <a
-                    href="{% url 'petugas:verifikasi_anggota' %}"
+                    href="{% url 'petugas:absensi_harian' %}"
+                    class="btn btn-outline-info w-100 py-3"
+                >
+                    <i class="bi bi-clipboard-check-fill d-block fs-3 mb-2"></i>
+                    Absensi Harian
+                </a>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+                <a
+                    href="{% url 'petugas:daftar_anggota' %}"
                     class="btn btn-outline-dark w-100 py-3"
                 >
-                    <i class="bi bi-person-check-fill d-block fs-3 mb-2"></i>
-                    Verifikasi Anggota
+                    <i class="bi bi-person-vcard-fill d-block fs-3 mb-2"></i>
+                    Data Anggota
                 </a>
             </div>
         </div>

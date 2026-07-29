@@ -19,11 +19,11 @@ from .views_buku import petugas_required
 @petugas_required
 def daftar_anggota(request):
     pencarian = request.GET.get('q', '').strip()
-    status = request.GET.get('status', '').strip()
 
     daftar = (
         Anggota.objects
         .select_related('user')
+        .filter(status=Anggota.Status.AKTIF)
         .order_by('-tanggal_daftar')
     )
 
@@ -33,9 +33,6 @@ def daftar_anggota(request):
             | Q(nama_lengkap__icontains=pencarian)
             | Q(program_studi__icontains=pencarian)
         )
-
-    if status:
-        daftar = daftar.filter(status=status)
 
     paginator = Paginator(daftar, 15)
     page_obj = paginator.get_page(
@@ -48,8 +45,6 @@ def daftar_anggota(request):
         {
             'page_obj': page_obj,
             'pencarian': pencarian,
-            'status_aktif': status,
-            'pilihan_status': Anggota.Status.choices,
         }
     )
 

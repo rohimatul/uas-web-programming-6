@@ -1,4 +1,5 @@
 {% extends 'petugas/base_petugas.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Detail Peminjaman | SIMPEL{% endblock %}
 
@@ -40,7 +41,11 @@
                     <div class="col-sm-6">
                         <small class="text-muted">Petugas</small>
                         <div class="fw-semibold">
-                            {{ peminjaman.petugas.nama_lengkap }}
+                            {% if peminjaman.petugas %}
+                                {{ peminjaman.petugas.nama_lengkap }}
+                            {% else %}
+                                <span class="text-info">Pinjaman Online</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -162,7 +167,7 @@
                                         <br>
                                         {% for denda in d.pengembalian.denda.all %}
                                             <small class="text-danger">
-                                                Denda: Rp{{ denda.nominal|floatformat:0 }}
+                                                Denda: {{ denda.nominal|rupiah }}
                                                 ({{ denda.get_status_display }})
                                             </small>
                                             <br>

@@ -1,0 +1,123 @@
+{% extends 'petugas/base_petugas.html' %}
+
+{% block title %}Absensi Harian | SIMPEL{% endblock %}
+
+{% block petugas_content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">
+            <i class="bi bi-clipboard-check me-2"></i>
+            Absensi Harian
+        </h3>
+        <p class="text-muted mb-0">
+            {{ hari_ini|date:"l, d F Y" }}
+        </p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 border-start border-primary border-4">
+            <div class="card-body">
+                <div class="text-muted mb-2">
+                    <i class="bi bi-people-fill text-primary me-1"></i>
+                    Total Hari Ini
+                </div>
+                <h2 class="mb-0 text-primary">{{ total }}</h2>
+                <small class="text-muted">pengunjung</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 border-start border-success border-4">
+            <div class="card-body">
+                <div class="text-muted mb-2">
+                    <i class="bi bi-person-check-fill text-success me-1"></i>
+                    Anggota
+                </div>
+                <h2 class="mb-0 text-success">{{ jumlah_anggota }}</h2>
+                <small class="text-muted">anggota</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 border-start border-info border-4">
+            <div class="card-body">
+                <div class="text-muted mb-2">
+                    <i class="bi bi-person-fill text-info me-1"></i>
+                    Tamu
+                </div>
+                <h2 class="mb-0 text-info">{{ jumlah_tamu }}</h2>
+                <small class="text-muted">tamu</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0">
+            <i class="bi bi-list-ol me-2"></i>
+            Daftar Pengunjung Hari Ini
+        </h5>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="p-3">No</th>
+                        <th>Nama</th>
+                        <th>Status</th>
+                        <th>Instansi</th>
+                        <th>Keperluan</th>
+                        <th>Waktu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for kehadiran in daftar_hadir %}
+                        <tr>
+                            <td class="p-3">{{ forloop.counter }}</td>
+                            <td>
+                                <div class="fw-semibold">{{ kehadiran.nama }}</div>
+                                {% if kehadiran.nim %}
+                                    <small class="text-muted">{{ kehadiran.nim }}</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if kehadiran.jenis_pengunjung == 'anggota' %}
+                                    <span class="badge bg-success">Anggota</span>
+                                {% else %}
+                                    <span class="badge bg-info">Tamu</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if kehadiran.jenis_pengunjung == 'tamu' %}
+                                    {{ kehadiran.get_instansi_display }}
+                                    {% if kehadiran.instansi_lainnya %}
+                                        <small class="text-muted d-block">({{ kehadiran.instansi_lainnya }})</small>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-wrap" style="max-width: 200px;">{{ kehadiran.keperluan|truncatewords:10 }}</td>
+                            <td><span class="fw-semibold">{{ kehadiran.waktu_masuk|date:"H:i" }}</span></td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                Belum ada pengunjung hari ini.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

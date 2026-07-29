@@ -101,4 +101,11 @@ urlpatterns = [
         views_manajemen.hapus_evaluasi_petugas,
         name='hapus_evaluasi'
     ),
+
+    # Laporan Kehadiran
+    path(
+        'kepalaperpustakaan/laporan/kehadiran/',
+        views_laporan.laporan_kehadiran,
+        name='laporan_kehadiran'
+    ),
 ]

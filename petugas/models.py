@@ -223,7 +223,9 @@ class Peminjaman(models.Model):
     petugas = models.ForeignKey(
         Petugas,
         on_delete=models.PROTECT,
-        related_name='peminjaman_diproses'
+        related_name='peminjaman_diproses',
+        null=True,
+        blank=True
     )
     tanggal_pinjam = models.DateTimeField(default=timezone.now)
     tanggal_jatuh_tempo = models.DateField()

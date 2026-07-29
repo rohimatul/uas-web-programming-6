@@ -1,4 +1,5 @@
 {% extends 'petugas/base_petugas.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Pembayaran Denda | SIMPEL{% endblock %}
 
@@ -43,21 +44,21 @@
                     <div class="col-md-4">
                         <small class="text-muted">Total Denda</small>
                         <div class="fw-semibold">
-                            Rp{{ denda.nominal|floatformat:0 }}
+                            {{ denda.nominal|rupiah }}
                         </div>
                     </div>
 
                     <div class="col-md-4">
                         <small class="text-muted">Sudah Dibayar</small>
                         <div class="fw-semibold text-success">
-                            Rp{{ denda.total_dibayar|floatformat:0 }}
+                            {{ denda.total_dibayar|rupiah }}
                         </div>
                     </div>
 
                     <div class="col-md-4">
                         <small class="text-muted">Sisa Denda</small>
                         <div class="fw-semibold text-danger">
-                            Rp{{ denda.sisa_denda|floatformat:0 }}
+                            {{ denda.sisa_denda|rupiah }}
                         </div>
                     </div>
                 </div>

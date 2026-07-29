@@ -381,18 +381,21 @@
                 </a>
 
                 <a
-                    href="{% url 'petugas:verifikasi_anggota' %}"
-                    class="menu-link {% if '/petugas/verifikasi-anggota/' in request.path %}active{% endif %}"
-                >
-                    <i class="bi bi-person-check-fill"></i>
-                    <span>Verifikasi Anggota</span>
-                </a>
-                <a
                     href="{% url 'petugas:daftar_anggota' %}"
                     class="menu-link {% if '/petugas/anggota/' in request.path %}active{% endif %}"
                 >
                     <i class="bi bi-person-vcard-fill"></i>
                     <span>Data Anggota</span>
+                </a>
+
+                <div class="menu-label">Operasional</div>
+
+                <a
+                    href="{% url 'petugas:absensi_harian' %}"
+                    class="menu-link {% if '/petugas/absensi/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-clipboard-check-fill"></i>
+                    <span>Absensi Harian</span>
                 </a>
 
                 <div class="menu-label">Transaksi</div>

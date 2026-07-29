@@ -34,6 +34,13 @@ urlpatterns = [
         name='detail_buku'
     ),
 
+    # Peminjaman Online
+    path(
+        'anggota/buku/<int:buku_id>/pinjam/',
+        views_katalog.pinjam_buku,
+        name='pinjam_buku'
+    ),
+
     # Riwayat Peminjaman
     path(
         'anggota/riwayat/',
@@ -46,6 +53,13 @@ urlpatterns = [
         'anggota/denda/',
         views_riwayat.daftar_denda_anggota,
         name='denda'
+    ),
+
+    # Kartu Anggota
+    path(
+        'anggota/kartu/',
+        views.kartu_anggota,
+        name='kartu'
     ),
 
     # Profil

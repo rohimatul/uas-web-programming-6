@@ -2,468 +2,268 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login | SIMPEL</title>
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --primary: #3346a8;
-            --primary-dark: #263783;
-            --navy: #111827;
-            --navy-light: #1f2937;
-            --background: #f4f6fa;
+            --primary: #1e40af;
+            --primary-hover: #1e3a8a;
+            --navy: #0f172a;
+            --background: #f1f5f9;
             --white: #ffffff;
-            --text: #172033;
-            --muted: #6b7280;
-            --border: #dce1ea;
-            --danger: #b42318;
-            --danger-soft: #fff1f0;
-            --warning: #8a6116;
-            --warning-soft: #fff8e1;
-            --success: #18794e;
-            --success-soft: #edf9f2;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --success: #16a34a;
         }
 
         body {
             min-height: 100vh;
-            min-height: 100svh;
-            font-family:
-                Inter, "Segoe UI", Arial, sans-serif;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
             color: var(--text);
             background: var(--background);
         }
 
         .login-page {
             min-height: 100vh;
-            min-height: 100svh;
-            display: grid;
-            grid-template-columns: minmax(380px, 46%) 1fr;
+            display: flex;
         }
 
-        /* Bagian kiri */
-
         .brand-panel {
+            width: 42%;
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: clamp(35px, 5vw, 75px);
-            color: var(--white);
-            background:
-                linear-gradient(
-                    145deg,
-                    var(--navy) 0%,
-                    var(--navy-light) 60%,
-                    #263783 130%
-                );
-        }
-
-        .brand-panel::before,
-        .brand-panel::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
+            padding: 50px;
+            color: white;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #1e40af 120%);
         }
 
         .brand-panel::before {
-            width: 450px;
-            height: 450px;
-            right: -220px;
-            top: -190px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow:
-                0 0 0 70px rgba(255, 255, 255, 0.025),
-                0 0 0 140px rgba(255, 255, 255, 0.018);
+            content: "";
+            position: absolute;
+            width: 500px; height: 500px;
+            right: -200px; top: -200px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 0 0 80px rgba(255,255,255,0.02), 0 0 0 160px rgba(255,255,255,0.015);
         }
 
         .brand-panel::after {
-            width: 300px;
-            height: 300px;
-            left: -180px;
-            bottom: -180px;
-            background: rgba(67, 85, 190, 0.28);
-            filter: blur(20px);
+            content: "";
+            position: absolute;
+            width: 350px; height: 350px;
+            left: -180px; bottom: -180px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.15);
+            filter: blur(40px);
         }
 
-        .brand,
-        .brand-content,
-        .brand-footer {
-            position: relative;
-            z-index: 1;
-        }
+        .brand, .brand-content, .brand-footer { position: relative; z-index: 1; }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+        .brand { display: flex; align-items: center; gap: 14px; }
 
         .brand-logo {
-            width: 48px;
-            height: 48px;
-            display: grid;
-            place-items: center;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.1);
-            font-size: 19px;
-            font-weight: 800;
-            letter-spacing: -1px;
+            width: 46px; height: 46px;
+            display: grid; place-items: center;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            font-size: 18px; font-weight: 800;
         }
 
-        .brand-name {
-            font-size: 21px;
-            font-weight: 750;
-            letter-spacing: 0.4px;
-        }
+        .brand-name { font-size: 20px; font-weight: 750; letter-spacing: 0.3px; }
+        .brand-subtitle { margin-top: 2px; color: rgba(255,255,255,0.5); font-size: 11px; }
 
-        .brand-subtitle {
-            margin-top: 3px;
-            color: rgba(255, 255, 255, 0.58);
-            font-size: 11px;
-        }
-
-        .brand-content {
-            max-width: 530px;
-            padding: 80px 0;
-        }
+        .brand-content { padding: 60px 0; max-width: 480px; }
 
         .brand-label {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #aeb9ff;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
+            display: inline-block; margin-bottom: 16px;
+            color: #93c5fd; font-size: 11px; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
         }
 
         .brand-content h1 {
-            margin-bottom: 20px;
-            font-size: clamp(38px, 4.5vw, 61px);
-            line-height: 1.08;
-            letter-spacing: -2px;
+            margin-bottom: 16px;
+            font-size: clamp(32px, 3.5vw, 48px);
+            line-height: 1.1; letter-spacing: -1.5px;
         }
 
         .brand-content p {
-            max-width: 480px;
-            color: rgba(255, 255, 255, 0.66);
-            font-size: 15px;
-            line-height: 1.75;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px; line-height: 1.7;
         }
 
-        .roles {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 31px;
-        }
+        .roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 
         .role {
-            padding: 9px 13px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 9px;
-            background: rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.76);
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.7);
             font-size: 12px;
         }
 
-        .brand-footer {
-            color: rgba(255, 255, 255, 0.38);
-            font-size: 11px;
-        }
-
-        /* Bagian form */
+        .brand-footer { color: rgba(255,255,255,0.3); font-size: 11px; }
 
         .form-panel {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 25px;
-            background:
-                radial-gradient(
-                    circle at top right,
-                    rgba(51, 70, 168, 0.07),
-                    transparent 35%
-                ),
-                var(--background);
+            flex: 1;
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px;
+            background: radial-gradient(circle at top right, rgba(30, 64, 175, 0.05), transparent 40%), var(--background);
         }
 
-        .login-wrapper {
-            width: 100%;
-            max-width: 440px;
-        }
+        .login-wrapper { width: 100%; max-width: 420px; }
 
-        .mobile-brand {
-            display: none;
-            margin-bottom: 35px;
-            color: var(--navy);
-            font-size: 20px;
-            font-weight: 800;
-        }
+        .mobile-brand { display: none; margin-bottom: 30px; font-size: 18px; font-weight: 800; color: var(--navy); }
 
-        .login-heading {
-            margin-bottom: 31px;
-        }
-
-        .login-heading h2 {
-            margin-bottom: 9px;
-            font-size: 30px;
-            line-height: 1.25;
-            letter-spacing: -0.7px;
-        }
-
-        .login-heading p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .login-card {
-            padding: 32px;
-            border: 1px solid var(--border);
-            border-radius: 18px;
+        .section-card {
             background: var(--white);
-            box-shadow: 0 18px 50px rgba(23, 32, 51, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: box-shadow 0.2s;
         }
+
+        .section-card:last-child { margin-bottom: 0; }
+        .section-card:hover { box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); }
+
+        .section-header {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .section-icon.visitor { background: #eff6ff; color: #2563eb; }
+        .section-icon.login-icon { background: #f0fdf4; color: #16a34a; }
+        .section-icon.register { background: #fefce8; color: #ca8a04; }
+
+        .section-title { font-size: 14px; font-weight: 700; }
+        .section-desc { font-size: 12px; color: var(--muted); margin: 0; }
+
+        .btn-visit {
+            display: block; width: 100%;
+            padding: 12px; border: 0; border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white; font-weight: 700; font-size: 14px;
+            text-align: center; text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-visit:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); color: white; }
+
+        .btn-visit i { margin-right: 6px; }
 
         .alert {
-            margin-bottom: 18px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            line-height: 1.5;
+            margin-bottom: 16px; padding: 12px 14px;
+            border-radius: 10px; font-size: 13px; line-height: 1.5;
         }
 
-        .alert-error {
-            border: 1px solid #f1b9b4;
-            background: var(--danger-soft);
-            color: var(--danger);
-        }
+        .alert-error { border: 1px solid #fecaca; background: #fef2f2; color: var(--danger); }
+        .alert-warning { border: 1px solid #fde68a; background: #fffbeb; color: #92400e; }
+        .alert-success { border: 1px solid #bbf7d0; background: #f0fdf4; color: #15803d; }
 
-        .alert-warning {
-            border: 1px solid #efd28e;
-            background: var(--warning-soft);
-            color: var(--warning);
-        }
-
-        .alert-success {
-            border: 1px solid #a7ddc1;
-            background: var(--success-soft);
-            color: var(--success);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .form-group { margin-bottom: 16px; }
 
         .form-label {
-            display: block;
-            margin-bottom: 8px;
-            color: #303a4d;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .input-wrapper {
-            position: relative;
+            display: block; margin-bottom: 6px;
+            font-size: 13px; font-weight: 700; color: #1e293b;
         }
 
         .form-control {
-            width: 100%;
-            height: 49px;
-            padding: 0 15px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
+            width: 100%; height: 46px;
+            padding: 0 14px;
+            border: 1.5px solid var(--border); border-radius: 10px;
             outline: none;
-            background: #fbfcfe;
-            color: var(--text);
-            font-family: inherit;
-            font-size: 14px;
-            transition: 0.2s ease;
+            background: #fafbfc;
+            font-family: inherit; font-size: 14px;
+            transition: 0.2s;
         }
 
-        .password-input {
-            padding-right: 92px;
-        }
+        .form-control:hover { border-color: #cbd5e1; }
+        .form-control:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1); }
 
-        .form-control:hover {
-            border-color: #bac2d0;
-        }
+        .password-input { padding-right: 88px; }
 
-        .form-control:focus {
-            border-color: var(--primary);
-            background: var(--white);
-            box-shadow: 0 0 0 4px rgba(51, 70, 168, 0.1);
-        }
+        .input-wrapper { position: relative; }
 
         .password-toggle {
-            position: absolute;
-            top: 50%;
-            right: 13px;
+            position: absolute; top: 50%; right: 12px;
             transform: translateY(-50%);
-            border: 0;
-            background: transparent;
-            color: var(--primary);
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
+            border: 0; background: transparent;
+            color: var(--primary); font-family: inherit;
+            font-size: 12px; font-weight: 700; cursor: pointer;
         }
 
-        .field-error {
-            margin-top: 7px;
-            color: var(--danger);
-            font-size: 12px;
+        .field-error { margin-top: 6px; color: var(--danger); font-size: 12px; }
+
+        .btn-login {
+            width: 100%; height: 48px; margin-top: 4px;
+            border: 0; border-radius: 10px;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white; font-family: inherit;
+            font-size: 14px; font-weight: 750; cursor: pointer;
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.2);
+            transition: all 0.2s;
         }
 
-        .login-button {
-            width: 100%;
-            height: 50px;
-            margin-top: 5px;
-            border: 0;
-            border-radius: 10px;
-            background: var(--primary);
-            color: var(--white);
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 750;
-            cursor: pointer;
-            box-shadow: 0 10px 22px rgba(51, 70, 168, 0.2);
-            transition: 0.2s ease;
-        }
+        .btn-login:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(22, 163, 74, 0.28); }
 
-        .login-button:hover {
-            transform: translateY(-1px);
-            background: var(--primary-dark);
-            box-shadow: 0 13px 26px rgba(51, 70, 168, 0.27);
-        }
-
-        .separator {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 24px 0 20px;
-            color: #939aa7;
-            font-size: 11px;
-        }
-
-        .separator::before,
-        .separator::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .register-text {
-            color: var(--muted);
-            text-align: center;
-            font-size: 13px;
-        }
-
-        .register-link {
-            color: var(--primary);
-            font-weight: 750;
-            text-decoration: none;
-        }
-
-        .register-link:hover {
-            text-decoration: underline;
-        }
+        .register-text { text-align: center; font-size: 13px; color: var(--muted); }
+        .register-link { color: var(--primary); font-weight: 700; text-decoration: none; }
+        .register-link:hover { text-decoration: underline; }
 
         .verification-note {
-            margin-top: 22px;
-            padding-top: 18px;
+            margin-top: 16px; padding-top: 14px;
             border-top: 1px solid var(--border);
-            color: #8a919d;
-            text-align: center;
-            font-size: 11px;
-            line-height: 1.6;
+            text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.6;
         }
 
         @media (max-width: 850px) {
-            .login-page {
-                grid-template-columns: 1fr;
-            }
-
-            .brand-panel {
-                display: none;
-            }
-
-            .mobile-brand {
-                display: block;
-            }
-
-            .form-panel {
-                min-height: 100vh;
-            }
+            .brand-panel { display: none; }
+            .mobile-brand { display: block; }
+            .form-panel { min-height: 100vh; padding: 30px 20px; }
         }
 
         @media (max-width: 500px) {
-            .form-panel {
-                align-items: flex-start;
-                padding: 30px 17px;
-            }
-
-            .login-wrapper {
-                margin: auto 0;
-            }
-
-            .login-card {
-                padding: 25px 20px;
-                border-radius: 15px;
-            }
-
-            .login-heading h2 {
-                font-size: 27px;
-            }
+            .form-panel { align-items: flex-start; padding: 24px 16px; }
+            .login-wrapper { margin: auto 0; }
+            .section-card { padding: 20px; }
         }
     </style>
 </head>
-
 <body>
 <div class="login-page">
     <section class="brand-panel">
         <div class="brand">
             <div class="brand-logo">SP</div>
-
             <div>
                 <div class="brand-name">SIMPEL</div>
-                <div class="brand-subtitle">
-                    Sistem Informasi Manajemen Perpustakaan Elektronik
-                </div>
+                <div class="brand-subtitle">Sistem Informasi Manajemen Perpustakaan Elektronik</div>
             </div>
         </div>
 
         <div class="brand-content">
-            <span class="brand-label">
-                Portal perpustakaan
-            </span>
-
-            <h1>
-                Pengelolaan perpustakaan dalam satu sistem.
-            </h1>
-
-            <p>
-                Kelola katalog buku, transaksi peminjaman,
-                pengembalian, denda, dan laporan secara
-                terintegrasi.
-            </p>
-
+            <span class="brand-label">Portal perpustakaan</span>
+            <h1>Pengelolaan perpustakaan dalam satu sistem.</h1>
+            <p>Kelola katalog buku, transaksi peminjaman, pengembalian, denda, dan laporan secara terintegrasi.</p>
             <div class="roles">
                 <span class="role">Anggota</span>
                 <span class="role">Petugas</span>
@@ -471,141 +271,103 @@
             </div>
         </div>
 
-        <div class="brand-footer">
-            &copy; {% now "Y" %} SIMPEL
-        </div>
+        <div class="brand-footer">&copy; {% now "Y" %} SIMPEL</div>
     </section>
 
     <section class="form-panel">
         <div class="login-wrapper">
-            <div class="mobile-brand">
-                SIMPEL
+            <div class="mobile-brand">SIMPEL</div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert
+                        {% if message.tags == 'error' %}alert-error
+                        {% elif message.tags == 'warning' %}alert-warning
+                        {% elif message.tags == 'success' %}alert-success
+                        {% else %}alert-error{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon visitor"><i class="bi bi-building"></i></div>
+                    <div>
+                        <div class="section-title">Pengunjung Perpustakaan</div>
+                        <p class="section-desc">Lakukan absensi kunjungan tanpa login</p>
+                    </div>
+                </div>
+                <a href="{% url 'kehadiran:checkin' %}" class="btn-visit">
+                    <i class="bi bi-pencil-square"></i>Absensi Kunjungan
+                </a>
             </div>
 
-            <div class="login-heading">
-                <h2>Selamat datang kembali</h2>
-                <p>
-                    Masukkan username atau NIM dan password
-                    untuk melanjutkan.
-                </p>
-            </div>
-
-            <div class="login-card">
-                {% if messages %}
-                    {% for message in messages %}
-                        <div
-                            class="alert
-                            {% if message.tags == 'error' %}
-                                alert-error
-                            {% elif message.tags %}
-                                alert-{{ message.tags }}
-                            {% else %}
-                                alert-error
-                            {% endif %}"
-                        >
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
-
-                {% if form.non_field_errors %}
-                    {% for error in form.non_field_errors %}
-                        <div class="alert alert-error">
-                            {{ error }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon login-icon"><i class="bi bi-person-check"></i></div>
+                    <div>
+                        <div class="section-title">Anggota & Petugas</div>
+                        <p class="section-desc">Masuk menggunakan akun Anda</p>
+                    </div>
+                </div>
 
                 <form method="post">
                     {% csrf_token %}
 
                     <div class="form-group">
-                        <label
-                            for="id_username"
-                            class="form-label"
-                        >
-                            Username atau NIM
-                        </label>
-
-                        <input
-                            type="text"
-                            id="id_username"
-                            name="username"
-                            class="form-control"
-                            value="{{ form.username.value|default:'' }}"
-                            placeholder="Masukkan username atau NIM"
-                            autocomplete="username"
-                            required
-                            autofocus
-                        >
-
+                        <label for="id_username" class="form-label">Username / NIM</label>
+                        <input type="text" id="id_username" name="username"
+                               class="form-control"
+                               value="{{ form.username.value|default:'' }}"
+                               placeholder="Masukkan username atau NIM"
+                               autocomplete="username" required autofocus>
                         {% for error in form.username.errors %}
-                            <div class="field-error">
-                                {{ error }}
-                            </div>
+                            <div class="field-error">{{ error }}</div>
                         {% endfor %}
                     </div>
 
                     <div class="form-group">
-                        <label
-                            for="id_password"
-                            class="form-label"
-                        >
-                            Password
-                        </label>
-
+                        <label for="id_password" class="form-label">Password</label>
                         <div class="input-wrapper">
-                            <input
-                                type="password"
-                                id="id_password"
-                                name="password"
-                                class="form-control password-input"
-                                placeholder="Masukkan password"
-                                autocomplete="current-password"
-                                required
-                            >
-
-                            <button
-                                type="button"
-                                class="password-toggle"
-                                id="passwordToggle"
-                            >
-                                Tampilkan
-                            </button>
+                            <input type="password" id="id_password" name="password"
+                                   class="form-control password-input"
+                                   placeholder="Masukkan password"
+                                   autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" id="passwordToggle">Tampilkan</button>
                         </div>
-
                         {% for error in form.password.errors %}
-                            <div class="field-error">
-                                {{ error }}
-                            </div>
+                            <div class="field-error">{{ error }}</div>
                         {% endfor %}
                     </div>
 
-                    <button
-                        type="submit"
-                        class="login-button"
-                    >
-                        Masuk
-                    </button>
+                    <button type="submit" class="btn-login"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</button>
                 </form>
+            </div>
 
-                <div class="separator">
-                    Anggota baru
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon register"><i class="bi bi-person-plus"></i></div>
+                    <div>
+                        <div class="section-title">Anggota Baru</div>
+                        <p class="section-desc">Daftar untuk jadi anggota perpustakaan</p>
+                    </div>
                 </div>
 
                 <p class="register-text">
                     Belum mempunyai akun?
-                    <a
-                        href="{% url 'anggota:registrasi' %}"
-                        class="register-link"
-                    >
-                        Daftar menggunakan NIM
-                    </a>
+                    <a href="{% url 'anggota:registrasi' %}" class="register-link">Daftar menggunakan Username/NIM</a>
                 </p>
 
                 <p class="verification-note">
-                    Akun anggota perlu diverifikasi Petugas
-                    sebelum dapat digunakan.
+                    <i class="bi bi-info-circle me-1"></i>
+                    Akun langsung aktif setelah registrasi. Jika tidak digunakan dalam 365 hari, akun akan dinonaktifkan.
                 </p>
             </div>
         </div>
@@ -613,21 +375,13 @@
 </div>
 
 <script>
-    const inputPassword =
-        document.getElementById('id_password');
-
-    const tombolPassword =
-        document.getElementById('passwordToggle');
+    const inputPassword = document.getElementById('id_password');
+    const tombolPassword = document.getElementById('passwordToggle');
 
     tombolPassword.addEventListener('click', function () {
-        const sedangTerlihat =
-            inputPassword.type === 'text';
-
-        inputPassword.type =
-            sedangTerlihat ? 'password' : 'text';
-
-        tombolPassword.textContent =
-            sedangTerlihat ? 'Tampilkan' : 'Sembunyikan';
+        const sedangTerlihat = inputPassword.type === 'text';
+        inputPassword.type = sedangTerlihat ? 'password' : 'text';
+        tombolPassword.textContent = sedangTerlihat ? 'Tampilkan' : 'Sembunyikan';
     });
 </script>
 </body>

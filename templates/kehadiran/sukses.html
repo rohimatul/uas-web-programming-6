@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Berhasil | SIMPEL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+        }
+
+        .card-sukses {
+            max-width: 450px;
+            width: 100%;
+            border: 0;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .sukses-header {
+            background: linear-gradient(135deg, #059669, #10b981);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .sukses-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+        }
+
+        .sukses-body {
+            padding: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-item:last-child {
+            border-bottom: 0;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .btn-kembali {
+            background: #2563eb;
+            border: 0;
+            padding: 12px 30px;
+            font-weight: 700;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-kembali:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="card card-sukses">
+        <div class="sukses-header">
+            <div class="sukses-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
+            <h3 class="fw-bold mb-1">Absensi Berhasil!</h3>
+            <p class="mb-0" style="color: rgba(255,255,255,0.8);">
+                Selamat datang di Perpustakaan SIMPEL
+            </p>
+        </div>
+
+        <div class="sukses-body">
+            <div class="info-item">
+                <span class="info-label">Nama</span>
+                <span class="info-value">{{ kehadiran.nama }}</span>
+            </div>
+            {% if kehadiran.nim %}
+            <div class="info-item">
+                <span class="info-label">NIM</span>
+                <span class="info-value">{{ kehadiran.nim }}</span>
+            </div>
+            {% endif %}
+            <div class="info-item">
+                <span class="info-label">Status</span>
+                <span class="info-value">
+                    {% if kehadiran.jenis_pengunjung == 'anggota' %}
+                        <span class="badge bg-primary">Anggota</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Tamu</span>
+                    {% endif %}
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Keperluan</span>
+                <span class="info-value">{{ kehadiran.keperluan }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Waktu</span>
+                <span class="info-value">{{ kehadiran.waktu_masuk|date:"H:i" }} WIB</span>
+            </div>
+
+            <div class="text-center mt-4 d-flex gap-2 justify-content-center">
+                <a href="{% url 'kehadiran:checkin' %}" class="btn-kembali">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Absensi Lagi
+                </a>
+                <a href="{% url 'login' %}" class="btn-kembali" style="background: #059669;">
+                    <i class="bi bi-house me-1"></i>
+                    Kembali ke Login
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

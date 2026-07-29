@@ -216,7 +216,7 @@ class PeminjamanForm(forms.Form):
         return cleaned_data
 
     @transaction.atomic
-    def save(self, petugas):
+    def save(self, petugas=None):
         peminjaman = Peminjaman.objects.create(
             anggota=self.anggota,
             petugas=petugas,

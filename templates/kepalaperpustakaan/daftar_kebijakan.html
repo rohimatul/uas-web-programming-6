@@ -1,4 +1,5 @@
 {% extends 'kepalaperpustakaan/base_kepala.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Kebijakan Perpustakaan | SIMPEL{% endblock %}
 
@@ -72,7 +73,7 @@
                                 Denda per Hari
                             </small>
                             <div class="fw-semibold">
-                                Rp{{ kebijakan.denda_per_hari|floatformat:0 }}
+                                {{ kebijakan.denda_per_hari|rupiah }}
                             </div>
                         </div>
 

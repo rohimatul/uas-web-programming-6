@@ -13,4 +13,5 @@ urlpatterns = [
     path('', include('anggota.urls')),
     path('', include('petugas.urls')),
     path('', include('kepalaperpustakaan.urls')),
+    path('', include('kehadiran.urls')),
 ]

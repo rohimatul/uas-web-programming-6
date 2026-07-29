@@ -15,7 +15,7 @@
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body">
         <form method="get" class="row g-3">
-            <div class="col-md-7">
+            <div class="col-md-10">
                 <label class="form-label">Pencarian</label>
                 <input
                     type="text"
@@ -24,22 +24,6 @@
                     class="form-control"
                     placeholder="Cari NIM, nama, atau program studi"
                 >
-            </div>
-
-            <div class="col-md-3">
-                <label class="form-label">Status</label>
-                <select name="status" class="form-select">
-                    <option value="">Semua status</option>
-
-                    {% for nilai, nama in pilihan_status %}
-                        <option
-                            value="{{ nilai }}"
-                            {% if status_aktif == nilai %}selected{% endif %}
-                        >
-                            {{ nama }}
-                        </option>
-                    {% endfor %}
-                </select>
             </div>
 
             <div class="col-md-2 d-flex align-items-end">
@@ -78,19 +62,7 @@
                         <td>{{ anggota.program_studi }}</td>
                         <td>{{ anggota.no_whatsapp|default:"-" }}</td>
                         <td>
-                            {% if anggota.status == 'aktif' %}
-                                <span class="badge bg-success">Aktif</span>
-                            {% elif anggota.status == 'menunggu' %}
-                                <span class="badge bg-warning text-dark">
-                                    Menunggu
-                                </span>
-                            {% elif anggota.status == 'ditolak' %}
-                                <span class="badge bg-danger">Ditolak</span>
-                            {% else %}
-                                <span class="badge bg-secondary">
-                                    Nonaktif
-                                </span>
-                            {% endif %}
+                            <span class="badge bg-success">Aktif</span>
                         </td>
                         <td>
                             {{ anggota.tanggal_daftar|date:"d M Y" }}
@@ -124,7 +96,7 @@
         <li class="page-item">
             <a
                 class="page-link"
-                href="?page={{ page_obj.previous_page_number }}&q={{ pencarian }}&status={{ status_aktif }}"
+                href="?page={{ page_obj.previous_page_number }}&q={{ pencarian }}"
             >
                 Sebelumnya
             </a>
@@ -141,7 +113,7 @@
         <li class="page-item">
             <a
                 class="page-link"
-                href="?page={{ page_obj.next_page_number }}&q={{ pencarian }}&status={{ status_aktif }}"
+                href="?page={{ page_obj.next_page_number }}&q={{ pencarian }}"
             >
                 Berikutnya
             </a>

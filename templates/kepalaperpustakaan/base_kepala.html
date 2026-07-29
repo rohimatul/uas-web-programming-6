@@ -381,6 +381,15 @@
                     <i class="bi bi-people-fill"></i>
                     <span>Kinerja Petugas</span>
                 </a>
+
+                <a
+                    href="{% url 'kepalaperpustakaan:laporan_kehadiran' %}"
+                    class="menu-link {% if '/kepalaperpustakaan/laporan/kehadiran/' in request.path %}active{% endif %}"
+                >
+                    <i class="bi bi-clipboard-data-fill"></i>
+                    <span>Laporan Kehadiran</span>
+                </a>
+
                 <a
                     href="{% url 'kepalaperpustakaan:daftar_evaluasi' %}"
                     class="menu-link {% if '/kepalaperpustakaan/evaluasi-petugas/' in request.path %}active{% endif %}"

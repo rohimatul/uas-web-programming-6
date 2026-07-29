@@ -105,10 +105,10 @@ class UbahPasswordForm(forms.Form):
 class RegistrasiAnggotaForm(forms.Form):
     nim = forms.CharField(
         max_length=20,
-        label='NIM',
+        label='Username / NIM',
         widget=forms.TextInput(attrs={
             'class': 'form-control',
-            'placeholder': 'Masukkan NIM',
+            'placeholder': 'Masukkan username/NIM (lowercase, tanpa spasi)',
         })
     )
     nama_lengkap = forms.CharField(
@@ -163,10 +163,27 @@ class RegistrasiAnggotaForm(forms.Form):
     def clean_nim(self):
         nim = self.cleaned_data['nim'].strip()
 
-        if User.objects.filter(username__iexact=nim).exists():
+        if ' ' in nim:
+            raise forms.ValidationError('NIM tidak boleh mengandung spasi.')
+
+        if nim != nim.lower():
+            raise forms.ValidationError('NIM harus menggunakan huruf kecil (lowercase).')
+
+        anggota_existing = Anggota.objects.filter(
+            nim__iexact=nim
+        ).select_related('user').first()
+
+        if anggota_existing:
+            if anggota_existing.status in (
+                Anggota.Status.DITOLAK,
+                Anggota.Status.NONAKTIF,
+            ):
+                self.anggota_existing = anggota_existing
+                return nim
+
             raise forms.ValidationError('NIM sudah terdaftar.')
 
-        if Anggota.objects.filter(nim__iexact=nim).exists():
+        if User.objects.filter(username__iexact=nim).exists():
             raise forms.ValidationError('NIM sudah terdaftar.')
 
         return nim
@@ -186,10 +203,36 @@ class RegistrasiAnggotaForm(forms.Form):
 
     @transaction.atomic
     def save(self):
+        anggota_existing = getattr(self, 'anggota_existing', None)
+
+        if anggota_existing:
+            user = anggota_existing.user
+            user.set_password(self.cleaned_data['password1'])
+            user.is_active = True
+
+            group_anggota, _ = Group.objects.get_or_create(
+                name='Anggota'
+            )
+            user.groups.add(group_anggota)
+
+            user.save(update_fields=['password', 'is_active'])
+
+            anggota_existing.nama_lengkap = self.cleaned_data['nama_lengkap']
+            anggota_existing.program_studi = self.cleaned_data['program_studi']
+            anggota_existing.no_whatsapp = self.cleaned_data['no_whatsapp']
+            anggota_existing.alamat = self.cleaned_data['alamat']
+            anggota_existing.status = Anggota.Status.AKTIF
+            anggota_existing.save(update_fields=[
+                'nama_lengkap', 'program_studi', 'no_whatsapp',
+                'alamat', 'status',
+            ])
+
+            return anggota_existing
+
         user = User.objects.create_user(
             username=self.cleaned_data['nim'],
             password=self.cleaned_data['password1'],
-            is_active=False
+            is_active=True
         )
 
         group_anggota, _ = Group.objects.get_or_create(
@@ -204,7 +247,7 @@ class RegistrasiAnggotaForm(forms.Form):
             program_studi=self.cleaned_data['program_studi'],
             no_whatsapp=self.cleaned_data['no_whatsapp'],
             alamat=self.cleaned_data['alamat'],
-            status=Anggota.Status.MENUNGGU
+            status=Anggota.Status.AKTIF
         )
 
         return anggota

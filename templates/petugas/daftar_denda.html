@@ -1,4 +1,5 @@
 {% extends 'petugas/base_petugas.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Denda | SIMPEL{% endblock %}
 
@@ -105,12 +106,12 @@
                             <td>{{ denda.get_jenis_display }}</td>
 
                             <td>
-                                Rp{{ denda.nominal|floatformat:0 }}
+                                {{ denda.nominal|rupiah }}
                             </td>
 
                             <td>
                                 <strong>
-                                    Rp{{ denda.sisa_denda|floatformat:0 }}
+                                    {{ denda.sisa_denda|rupiah }}
                                 </strong>
                             </td>
 

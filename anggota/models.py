@@ -22,7 +22,7 @@ class Anggota(models.Model):
     status = models.CharField(
         max_length=15,
         choices=Status.choices,
-        default=Status.MENUNGGU
+        default=Status.AKTIF
     )
     tanggal_daftar = models.DateTimeField(auto_now_add=True)
     tanggal_diperbarui = models.DateTimeField(auto_now=True)

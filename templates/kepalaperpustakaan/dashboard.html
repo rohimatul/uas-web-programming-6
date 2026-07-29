@@ -1,4 +1,5 @@
 {% extends 'kepalaperpustakaan/base_kepala.html' %}
+{% load filters_rupiah %}
 
 {% block title %}Dashboard Kepala Perpustakaan | SIMPEL{% endblock %}
 
@@ -117,7 +118,7 @@
                             Denda Belum Lunas
                         </small>
                         <h5 class="fw-bold text-danger mb-0">
-                            Rp{{ total_denda_belum_lunas|floatformat:0 }}
+                            {{ total_denda_belum_lunas|rupiah }}
                         </h5>
                     </div>
                 </div>

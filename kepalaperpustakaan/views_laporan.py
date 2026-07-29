@@ -6,6 +6,7 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 
+from kehadiran.models import Kehadiran
 from petugas.models import (
     Buku,
     Denda,
@@ -313,3 +314,64 @@ def laporan_kinerja_petugas(request):
             'tanggal_selesai': tanggal_selesai,
         }
     )
+
+
+@kepala_required
+def laporan_kehadiran(request):
+    from django.utils.dateparse import parse_date
+
+    tanggal_mulai = request.GET.get('tanggal_mulai', '')
+    tanggal_selesai = request.GET.get('tanggal_selesai', '')
+
+    daftar_hadir = Kehadiran.objects.select_related('anggota').all()
+
+    if tanggal_mulai:
+        tgl_mulai = parse_date(tanggal_mulai)
+        if tgl_mulai:
+            daftar_hadir = daftar_hadir.filter(
+                waktu_masuk__date__gte=tgl_mulai
+            )
+    else:
+        tanggal_mulai = ''
+
+    if tanggal_selesai:
+        tgl_selesai = parse_date(tanggal_selesai)
+        if tgl_selesai:
+            daftar_hadir = daftar_hadir.filter(
+                waktu_masuk__date__lte=tgl_selesai
+            )
+    else:
+        tanggal_selesai = ''
+
+    daftar_hadir = daftar_hadir.order_by('-waktu_masuk')
+
+    total_kunjungan = daftar_hadir.count()
+    jumlah_anggota = daftar_hadir.filter(
+        jenis_pengunjung=Kehadiran.JenisPengunjung.ANGGOTA
+    ).count()
+    jumlah_tamu = daftar_hadir.filter(
+        jenis_pengunjung=Kehadiran.JenisPengunjung.TAMU
+    ).count()
+
+    per_hari = (
+        daftar_hadir
+        .extra({'tanggal': "date(waktu_masuk)"})
+        .values('tanggal')
+        .annotate(total=Count('id'))
+        .order_by('-tanggal')
+    )
+
+    return render(
+        request,
+        'kepalaperpustakaan/laporan_kehadiran.html',
+        {
+            'daftar_hadir': daftar_hadir,
+            'total_kunjungan': total_kunjungan,
+            'jumlah_anggota': jumlah_anggota,
+            'jumlah_tamu': jumlah_tamu,
+            'per_hari': per_hari,
+            'tanggal_mulai': tanggal_mulai,
+            'tanggal_selesai': tanggal_selesai,
+        }
+    )
+

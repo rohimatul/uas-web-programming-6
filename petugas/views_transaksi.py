@@ -1,14 +1,9 @@
-from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
-from .forms_transaksi import PeminjamanForm
-from .models import (
-    Peminjaman,
-    Petugas,
-)
+from .models import Peminjaman
 from .views_buku import petugas_required
 
 
@@ -65,43 +60,6 @@ def daftar_peminjaman(request):
             'status_aktif': status,
             'pilihan_status': Peminjaman.Status.choices,
         }
-    )
-
-
-@petugas_required
-def tambah_peminjaman(request):
-    try:
-        petugas = Petugas.objects.get(
-            user=request.user,
-            aktif=True
-        )
-    except Petugas.DoesNotExist:
-        messages.error(
-            request,
-            'Akun ini belum mempunyai profil Petugas aktif.'
-        )
-
-        return redirect('petugas:dashboard')
-
-    form = PeminjamanForm(request.POST or None)
-
-    if request.method == 'POST' and form.is_valid():
-        peminjaman = form.save(petugas)
-
-        messages.success(
-            request,
-            'Transaksi peminjaman berhasil disimpan.'
-        )
-
-        return redirect(
-            'petugas:detail_peminjaman',
-            pk=peminjaman.pk
-        )
-
-    return render(
-        request,
-        'petugas/form_peminjaman.html',
-        {'form': form}
     )
 
 

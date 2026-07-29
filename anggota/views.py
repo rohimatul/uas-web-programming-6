@@ -29,7 +29,7 @@ def registrasi_anggota(request):
             messages.success(
                 request,
                 'Registrasi berhasil. '
-                'Akun menunggu verifikasi Petugas.'
+                'Akun sudah aktif dan siap digunakan.'
             )
 
             return redirect('anggota:registrasi')
@@ -134,6 +134,31 @@ def dashboard_anggota(request):
         request,
         'anggota/dashboard.html',
         context
+    )
+
+
+@login_required
+def kartu_anggota(request):
+    if not request.user.groups.filter(name='Anggota').exists():
+        raise PermissionDenied
+
+    anggota = get_object_or_404(
+        Anggota,
+        user=request.user
+    )
+
+    from datetime import timedelta
+
+    hari_ini = timezone.localdate()
+    masa_berlaku = hari_ini + timedelta(days=365)
+
+    return render(
+        request,
+        'anggota/kartu_anggota.html',
+        {
+            'anggota': anggota,
+            'masa_berlaku': masa_berlaku,
+        }
     )
 
 
