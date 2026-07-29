@@ -132,9 +132,17 @@ Buka aplikasi melalui browser:
 ```text
 http://localhost:4000/
 ```
+## Akun Pengujian
+
+| Hak Akses | Username/NIM | Password |
+|---|---|---|
+| Anggota | `2421400017` | `rohi2803` |
+| Petugas | `anita` | `H!hs@vVhU2aW%` |
+| Kepala Perpustakaan | `Fahri` | `%JfL2wQX3qh5!` |
 
 Halaman absensi anggota dan tamu:
 
+<<<<<<< HEAD
 ```text
 http://localhost:4000/kehadiran/
 ```
@@ -166,6 +174,14 @@ python manage.py changepassword fahri
 Repository GitHub Public:
 
 [https://github.com/rohimatul/uas-web-programming-6](https://github.com/rohimatul/uas-web-programming-6)
+=======
+| Nama | NIM |
+|---|---|
+|Rohimatul Munibah|2421400017|
+|Lailia Rohmatul Ula|2421400049|
+|Fiska Febriyanti|2421400103|
+|Yulia Pamilu Wati|2421400085|
+>>>>>>> ce378774622ead87cef0e309470c668114c302ab
 
 ## Mata Kuliah
 
